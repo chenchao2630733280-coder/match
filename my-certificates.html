@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的证书 - C端用户中心与证书</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        'primary-hover': '#2E9B66',
+                        'page-bg': '#F5F5F5',
+                        'card-bg': '#FFFFFF',
+                        'title': '#323233',
+                        'body': '#646466',
+                        'auxiliary': '#969699',
+                        'placeholder': '#C8C8CC',
+                        'border': '#E9E9E9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+            background-color: #F5F5F5;
+            padding-bottom: 70px;
+        }
+        .award-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .award-first {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #5D4E00;
+        }
+        .award-second {
+            background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+            color: #4A4A4A;
+        }
+        .award-third {
+            background: linear-gradient(135deg, #CD7F32 0%, #B87333 100%);
+            color: #4A2C00;
+        }
+        .award-excellence {
+            background-color: #DBEAFE;
+            color: #1D4ED8;
+        }
+        .certificate-card:active {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏占位 -->
+    <div class="h-8 bg-white"></div>
+
+    <!-- 顶部导航栏 -->
+    <div class="bg-white sticky top-0 z-40">
+        <div class="flex items-center justify-between h-12 px-4">
+            <a href="profile.html" class="text-gray-600">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="text-base font-semibold text-gray-900">我的证书</h1>
+            <div class="w-8"></div>
+        </div>
+    </div>
+
+    <!-- 证书列表 -->
+    <div class="px-3 py-3">
+        <!-- 证书1 - 一等奖 -->
+        <div onclick="location.href='certificate-detail.html'" class="certificate-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <div class="flex p-4">
+                <img src="https://placehold.co/100x140/fef3c7/b45309?text=证书" alt="证书缩略图" class="w-24 h-32 rounded-lg object-cover flex-shrink-0">
+                <div class="ml-3 flex-1">
+                    <h3 class="font-semibold text-gray-900 mb-1">2024青少年编程大赛</h3>
+                    <p class="award-badge award-first mb-1">一等奖</p>
+                    <p class="text-sm text-gray-500 mt-1">证书编号：ZS202401150001</p>
+                    <div class="mt-2 flex items-center justify-end">
+                        <span class="text-emerald-500 text-sm">查看证书 <i class="fas fa-chevron-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 证书2 - 优秀学员 -->
+        <div onclick="location.href='certificate-detail.html'" class="certificate-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <div class="flex p-4">
+                <img src="https://placehold.co/100x140/dcfce7/15803d?text=证书" alt="证书缩略图" class="w-24 h-32 rounded-lg object-cover flex-shrink-0">
+                <div class="ml-3 flex-1">
+                    <h3 class="font-semibold text-gray-900 mb-1">2024寒假北京研学营</h3>
+                    <p class="award-badge award-excellence mb-1">优秀学员</p>
+                    <p class="text-sm text-gray-500 mt-1">证书编号：ZS202401100001</p>
+                    <div class="mt-2 flex items-center justify-end">
+                        <span class="text-emerald-500 text-sm">查看证书 <i class="fas fa-chevron-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 证书3 - 二等奖 -->
+        <div onclick="location.href='certificate-detail.html'" class="certificate-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <div class="flex p-4">
+                <img src="https://placehold.co/100x140/e2e8f0/64748b?text=证书" alt="证书缩略图" class="w-24 h-32 rounded-lg object-cover flex-shrink-0">
+                <div class="ml-3 flex-1">
+                    <h3 class="font-semibold text-gray-900 mb-1">2024春季数学竞赛</h3>
+                    <p class="award-badge award-second mb-1">二等奖</p>
+                    <p class="text-sm text-gray-500 mt-1">证书编号：ZS202401080001</p>
+                    <div class="mt-2 flex items-center justify-end">
+                        <span class="text-emerald-500 text-sm">查看证书 <i class="fas fa-chevron-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 证书4 - 三等奖 -->
+        <div onclick="location.href='certificate-detail.html'" class="certificate-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <div class="flex p-4">
+                <img src="https://placehold.co/100x140/dbeafe/1d4ed8?text=证书" alt="证书缩略图" class="w-24 h-32 rounded-lg object-cover flex-shrink-0">
+                <div class="ml-3 flex-1">
+                    <h3 class="font-semibold text-gray-900 mb-1">2024校园英语演讲比赛</h3>
+                    <p class="award-badge award-third mb-1">三等奖</p>
+                    <p class="text-sm text-gray-500 mt-1">证书编号：ZS202401050001</p>
+                    <div class="mt-2 flex items-center justify-end">
+                        <span class="text-emerald-500 text-sm">查看证书 <i class="fas fa-chevron-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 证书5 - 优胜奖 -->
+        <div onclick="location.href='certificate-detail.html'" class="certificate-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <div class="flex p-4">
+                <img src="https://placehold.co/100x140/fce7f3/be185d?text=证书" alt="证书缩略图" class="w-24 h-32 rounded-lg object-cover flex-shrink-0">
+                <div class="ml-3 flex-1">
+                    <h3 class="font-semibold text-gray-900 mb-1">2024少儿绘画大赛</h3>
+                    <p class="award-badge award-excellence mb-1">优胜奖</p>
+                    <p class="text-sm text-gray-500 mt-1">证书编号：ZS202401030001</p>
+                    <div class="mt-2 flex items-center justify-end">
+                        <span class="text-emerald-500 text-sm">查看证书 <i class="fas fa-chevron-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分页组件 -->
+    <div class="px-3 py-4 flex items-center justify-center text-sm text-gray-500">
+        <span>共 15 张</span>
+        <span class="mx-2">|</span>
+        <span>第 1 / 3 页</span>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 h-14 flex items-center justify-around px-4 z-50">
+        <a href="../01_C_Core_View_Display_MOBILE/competition-list.html" class="flex flex-col items-center text-gray-400">
+            <i class="fas fa-trophy text-xl"></i>
+            <span class="text-xs mt-1">赛事</span>
+        </a>
+        <a href="../01_C_Core_View_Display_MOBILE/study-tour-list.html" class="flex flex-col items-center text-gray-400">
+            <i class="fas fa-map-marked-alt text-xl"></i>
+            <span class="text-xs mt-1">研学</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center text-emerald-500">
+            <i class="fas fa-user text-xl"></i>
+            <span class="text-xs mt-1">我的</span>
+        </a>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        提示内容
+    </div>
+
+    <script>
+        // 显示 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        // 页面加载完成
+        console.log('我的证书页面加载完成');
+        console.log('证书数量: 15');
+    </script>
+</body>
+</html>
+    </script>

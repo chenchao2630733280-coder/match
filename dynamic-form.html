@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>填写报名信息 - 报名流程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        'primary-hover': '#2E9B66',
+                        'page-bg': '#F5F5F5',
+                        'card-bg': '#FFFFFF',
+                        'border': '#E9E9E9',
+                        'title': '#323233',
+                        'body': '#646466',
+                        'auxiliary': '#969699',
+                        'placeholder': '#C8C8CC',
+                        error: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'PingFang SC', 'Source Han Sans', 'Microsoft YaHei', sans-serif; }
+        .mobile-frame {
+            max-width: 414px;
+            margin: 0 auto;
+            background: #F5F5F5;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .nav-bar {
+            height: 56px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            border-bottom: 1px solid #E9E9E9;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .card {
+            background: #FFFFFF;
+            margin: 12px;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .btn-primary {
+            background: #39BC7A;
+            color: white;
+            border-radius: 8px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-primary:active { opacity: 0.9; transform: scale(0.98); }
+        .btn-primary:disabled { background: #CBD5E1; cursor: not-allowed; }
+        .input-field {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #E9E9E9;
+            border-radius: 8px;
+            padding: 0 12px;
+            font-size: 14px;
+            background: #FFFFFF;
+            transition: all 0.2s;
+        }
+        .input-field:focus { border-color: #39BC7A; outline: none; }
+        .input-field.error { border-color: #EF4444; }
+        .form-label {
+            font-size: 14px;
+            color: #323233;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .form-label.required::before {
+            content: '*';
+            color: #EF4444;
+            margin-right: 4px;
+        }
+        .error-msg {
+            color: #EF4444;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        .error-msg.show { display: block; }
+        .section-header {
+            font-size: 15px;
+            font-weight: 600;
+            color: #323233;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-divider {
+            height: 1px;
+            background: #F0F0F0;
+            margin: 16px 0;
+        }
+        .radio-group {
+            display: flex;
+            gap: 24px;
+        }
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #D1D5DB;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .radio-circle.checked {
+            border-color: #39BC7A;
+            background: #39BC7A;
+        }
+        .radio-circle.checked::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+        .select-field {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #E9E9E9;
+            border-radius: 8px;
+            padding: 0 12px;
+            font-size: 14px;
+            background: #FFFFFF;
+            appearance: none;
+            cursor: pointer;
+        }
+        .select-field:focus { border-color: #39BC7A; outline: none; }
+        .field-group {
+            border: 1px solid #E9E9E9;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .field-group-header {
+            background: #FAFAFA;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .field-group-header:active { background: #F0F0F0; }
+        .field-group-content {
+            padding: 16px;
+            display: none;
+        }
+        .field-group-content.show { display: block; }
+        .collapse-icon {
+            transition: transform 0.3s;
+        }
+        .collapse-icon.rotated { transform: rotate(180deg); }
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 414px;
+            background: #FFFFFF;
+            padding: 12px 16px;
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+            border-top: 1px solid #E9E9E9;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E9E9E9;
+        }
+        .step-dot.active { background: #39BC7A; }
+        .step-dot.completed { background: #39BC7A; }
+    </style>
+</head>
+<body class="bg-page-bg">
+    <!-- 移动端框架 -->
+    <div class="mobile-frame">
+        <!-- 顶部导航栏 -->
+        <div class="nav-bar">
+            <a href="group-select.html" class="flex items-center text-title">
+                <i class="fas fa-arrow-left text-lg"></i>
+            </a>
+            <div class="flex-1 text-center">
+                <span class="text-lg font-semibold">填写报名信息</span>
+            </div>
+            <div class="step-indicator">
+                <div class="step-dot completed"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+            </div>
+        </div>
+
+        <!-- 表单区域 -->
+        <div class="pb-28">
+            <!-- 参赛者信息 -->
+            <div class="card">
+                <div class="section-header">
+                    <i class="fas fa-user text-primary"></i>
+                    参赛者信息
+                </div>
+                
+                <!-- 姓名 -->
+                <div class="mb-4">
+                    <label class="form-label required">姓名</label>
+                    <input type="text" class="input-field" id="name" placeholder="请输入真实姓名" value="张三">
+                    <div class="error-msg" id="name-error">请输入2-20个字符的姓名</div>
+                </div>
+                
+                <!-- 性别 -->
+                <div class="mb-4">
+                    <label class="form-label required">性别</label>
+                    <div class="radio-group">
+                        <label class="radio-item" onclick="selectGender('male')">
+                            <div class="radio-circle checked" id="gender-male"></div>
+                            <span>男</span>
+                        </label>
+                        <label class="radio-item" onclick="selectGender('female')">
+                            <div class="radio-circle" id="gender-female"></div>
+                            <span>女</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 出生日期 -->
+                <div class="mb-4">
+                    <label class="form-label required">出生日期</label>
+                    <input type="date" class="input-field" id="birthday" value="2015-03-15">
+                    <div class="error-msg" id="birthday-error">请选择出生日期</div>
+                </div>
+                
+                <!-- 身份证号 -->
+                <div class="mb-4">
+                    <label class="form-label required">身份证号</label>
+                    <input type="text" class="input-field" id="idCard" placeholder="请输入身份证号码" value="110101201503150001">
+                    <div class="text-xs text-auxiliary mt-1">用于保险购买，信息仅用于核验</div>
+                    <div class="error-msg" id="idCard-error">请输入正确的身份证号码</div>
+                </div>
+                
+                <!-- 手机号 -->
+                <div class="mb-0">
+                    <label class="form-label">手机号码</label>
+                    <input type="text" class="input-field bg-gray-50" id="phone" value="138****1234" readonly>
+                </div>
+            </div>
+
+            <!-- 紧急联系人信息（字段组容器） -->
+            <div class="field-group mx-4">
+                <div class="field-group-header" onclick="toggleGroup('emergency')">
+                    <span class="font-medium text-title">
+                        <i class="fas fa-phone-alt text-primary mr-2"></i>紧急联系人信息
+                    </span>
+                    <i class="fas fa-chevron-down collapse-icon rotated" id="icon-emergency"></i>
+                </div>
+                <div class="field-group-content show" id="content-emergency">
+                    <div class="mb-4">
+                        <label class="form-label required">联系人姓名</label>
+                        <input type="text" class="input-field" id="contactName" placeholder="请输入联系人姓名" value="李四">
+                        <div class="error-msg" id="contactName-error">请输入联系人姓名</div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label required">联系电话</label>
+                        <input type="text" class="input-field" id="contactPhone" placeholder="请输入联系电话" value="139****5678">
+                        <div class="error-msg" id="contactPhone-error">请输入正确的手机号码</div>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label">与选手关系</label>
+                        <select class="select-field" id="relation">
+                            <option value="father" selected>父亲</option>
+                            <option value="mother">母亲</option>
+                            <option value="guardian">监护人</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 健康信息 -->
+            <div class="card">
+                <div class="section-header">
+                    <i class="fas fa-heartbeat text-red-500"></i>
+                    健康信息
+                </div>
+                
+                <!-- 是否有过敏史 -->
+                <div class="mb-4">
+                    <label class="form-label required">是否有过敏史</label>
+                    <div class="radio-group">
+                        <label class="radio-item" onclick="toggleAllergy(true)">
+                            <div class="radio-circle" id="allergy-yes"></div>
+                            <span>是</span>
+                        </label>
+                        <label class="radio-item" onclick="toggleAllergy(false)">
+                            <div class="radio-circle checked" id="allergy-no"></div>
+                            <span>否</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 过敏原（条件显示） -->
+                <div class="mb-4 hidden" id="allergyDetail">
+                    <label class="form-label required">过敏原</label>
+                    <input type="text" class="input-field" id="allergy" placeholder="请详细描述过敏物质">
+                    <div class="error-msg" id="allergy-error">请输入过敏原</div>
+                </div>
+                
+                <!-- 是否有既往病史 -->
+                <div class="mb-4">
+                    <label class="form-label">是否有既往病史</label>
+                    <div class="radio-group">
+                        <label class="radio-item" onclick="toggleHistory(true)">
+                            <div class="radio-circle" id="history-yes"></div>
+                            <span>是</span>
+                        </label>
+                        <label class="radio-item" onclick="toggleHistory(false)">
+                            <div class="radio-circle checked" id="history-no"></div>
+                            <span>否</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 衣服尺码 -->
+                <div class="mb-0">
+                    <label class="form-label">衣服尺码</label>
+                    <select class="select-field" id="clothesSize">
+                        <option value="">请选择尺码</option>
+                        <option value="XS">XS (110cm)</option>
+                        <option value="S">S (120cm)</option>
+                        <option value="M" selected>M (130cm)</option>
+                        <option value="L">L (140cm)</option>
+                        <option value="XL">XL (150cm)</option>
+                        <option value="XXL">XXL (160cm)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部操作栏 -->
+        <div class="bottom-bar">
+            <button class="btn-primary w-full" onclick="submitForm()">
+                下一步
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        提示信息
+    </div>
+
+    <script>
+        // 表单数据
+        let formData = {
+            name: '张三',
+            gender: 'male',
+            birthday: '2015-03-15',
+            idCard: '110101201503150001',
+            phone: '138****1234',
+            contactName: '李四',
+            contactPhone: '139****5678',
+            relation: 'father',
+            hasAllergy: false,
+            allergyDetail: '',
+            hasHistory: false,
+            clothesSize: 'M'
+        };
+
+        // 切换字段组展开/折叠
+        function toggleGroup(groupName) {
+            const content = document.getElementById(`content-${groupName}`);
+            const icon = document.getElementById(`icon-${groupName}`);
+            content.classList.toggle('show');
+            icon.classList.toggle('rotated');
+            console.log(`字段组 ${groupName} 展开状态:`, content.classList.contains('show'));
+        }
+
+        // 选择性别
+        function selectGender(gender) {
+            formData.gender = gender;
+            document.getElementById('gender-male').classList.toggle('checked', gender === 'male');
+            document.getElementById('gender-female').classList.toggle('checked', gender === 'female');
+            console.log('选择性别:', gender);
+        }
+
+        // 切换过敏史（显隐逻辑）
+        function toggleAllergy(hasAllergy) {
+            formData.hasAllergy = hasAllergy;
+            document.getElementById('allergy-yes').classList.toggle('checked', hasAllergy);
+            document.getElementById('allergy-no').classList.toggle('checked', !hasAllergy);
+            
+            const allergyDetail = document.getElementById('allergyDetail');
+            if (hasAllergy) {
+                allergyDetail.classList.remove('hidden');
+                console.log('显示过敏原输入框');
+            } else {
+                allergyDetail.classList.add('hidden');
+                document.getElementById('allergy').value = '';
+                console.log('隐藏过敏原输入框');
+            }
+        }
+
+        // 切换既往病史
+        function toggleHistory(hasHistory) {
+            formData.hasHistory = hasHistory;
+            document.getElementById('history-yes').classList.toggle('checked', hasHistory);
+            document.getElementById('history-no').classList.toggle('checked', !hasHistory);
+            console.log('选择既往病史:', hasHistory ? '是' : '否');
+        }
+
+        // 校验函数
+        function validateField(fieldId, errorId, validator) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(errorId);
+            const value = field.value.trim();
+            const isValid = validator(value);
+            
+            if (!isValid && field.type !== 'date') {
+                field.classList.add('error');
+                error.classList.add('show');
+                return false;
+            } else {
+                field.classList.remove('error');
+                error.classList.remove('show');
+                return true;
+            }
+        }
+
+        // 校验身份证号
+        function validateIdCard(value) {
+            return /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(value);
+        }
+
+        // 校验手机号
+        function validatePhone(value) {
+            return /^1[3-9]\d{9}$/.test(value.replace(/\*/g, ''));
+        }
+
+        // 校验姓名
+        function validateName(value) {
+            return value.length >= 2 && value.length <= 20;
+        }
+
+        // 提交表单
+        function submitForm() {
+            console.log('开始校验表单...');
+            
+            // 获取表单值
+            formData.name = document.getElementById('name').value;
+            formData.birthday = document.getElementById('birthday').value;
+            formData.idCard = document.getElementById('idCard').value;
+            formData.contactName = document.getElementById('contactName').value;
+            formData.contactPhone = document.getElementById('contactPhone').value;
+            formData.relation = document.getElementById('relation').value;
+            formData.allergyDetail = document.getElementById('allergy').value;
+            formData.clothesSize = document.getElementById('clothesSize').value;
+            
+            // 执行校验
+            let isValid = true;
+            isValid = validateField('name', 'name-error', validateName) && isValid;
+            isValid = validateField('birthday', 'birthday-error', v => v !== '') && isValid;
+            isValid = validateField('idCard', 'idCard-error', validateIdCard) && isValid;
+            isValid = validateField('contactName', 'contactName-error', v => v !== '') && isValid;
+            isValid = validateField('contactPhone', 'contactPhone-error', validatePhone) && isValid;
+            
+            // 如果有过敏史，校验过敏原
+            if (formData.hasAllergy) {
+                isValid = validateField('allergy', 'allergy-error', v => v !== '') && isValid;
+            }
+            
+                if (isValid) {
+                console.log('表单校验通过，提交数据:', formData);
+                showToast('信息填写完成，正在提交...');
+                
+                // 模拟提交，跳转到结果页（模拟支付成功）
+                setTimeout(() => {
+                    window.location.href = 'result.html?status=success';
+                }, 500);
+            } else {
+                showToast('请完善表单信息');
+                console.log('表单校验失败');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2000);
+        }
+
+        // 实时校验（失去焦点时）
+        document.querySelectorAll('.input-field').forEach(field => {
+            field.addEventListener('blur', function() {
+                const id = this.id;
+                if (id === 'name') {
+                    validateField('name', 'name-error', validateName);
+                } else if (id === 'idCard') {
+                    validateField('idCard', 'idCard-error', validateIdCard);
+                } else if (id === 'contactPhone') {
+                    validateField('contactPhone', 'contactPhone-error', validatePhone);
+                }
+            });
+        });
+
+        console.log('动态填表页加载完成');
+    </script>
+</body>
+</html>

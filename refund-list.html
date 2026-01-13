@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>退款审核 - 活动管理平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        primaryHover: '#2E9B66',
+                        primaryLight: 'rgba(57, 188, 122, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="h-16 flex items-center px-6 border-b border-gray-200">
+                <i class="fas fa-graduation-cap text-primary text-2xl mr-3"></i>
+                <span class="text-lg font-semibold text-gray-900">活动管理平台</span>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4">
+                <div class="px-4 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">活动中心</p>
+                </div>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-calendar-alt w-5 mr-3"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-form.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-plus-circle w-5 mr-3"></i>
+                    <span>活动发布</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/group-management.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-cubes w-5 mr-3"></i>
+                    <span>组别管理</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">表单引擎</p>
+                </div>
+                <a href="../04_B_Form_Engine_WEB/template-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-list-alt w-5 mr-3"></i>
+                    <span>模板管理</span>
+                </a>
+                <a href="../04_B_Form_Engine_WEB/form-editor.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-edit w-5 mr-3"></i>
+                    <span>表单设计</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">订单财务</p>
+                </div>
+                <a href="order-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-file-invoice-dollar w-5 mr-3"></i>
+                    <span>报名订单</span>
+                </a>
+                <a href="refund-list.html" class="flex items-center px-6 py-3 bg-primaryLight text-primary transition-colors border-l-4 border-primary">
+                    <i class="fas fa-undo w-5 mr-3"></i>
+                    <span>退款审核</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">赛事考务</p>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/award-config.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-trophy w-5 mr-3"></i>
+                    <span>奖项配置</span>
+                </a>
+                <a href="../07_B_Exam_System_Settings_WEB/score-management.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-chart-line w-5 mr-3"></i>
+                    <span>成绩管理</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">系统</p>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/role-permission.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-users-cog w-5 mr-3"></i>
+                    <span>账号权限</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-10 h-10 rounded-full bg-gray-200">
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-900">运营专员</p>
+                        <p class="text-xs text-gray-500">admin@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-6">
+                <!-- Breadcrumb -->
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-home mr-2"></i>
+                    <span>首页</span>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <span class="text-gray-900">订单财务</span>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <span class="text-gray-900">退款审核</span>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button class="px-6 py-3 text-gray-500 hover:text-gray-700">报名订单</button>
+                    <button class="px-6 py-3 text-primary border-b-2 border-primary font-medium">退款审核</button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-amber-500"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-500">待审核</p>
+                                <p class="text-xl font-semibold text-gray-900">12</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-green-500"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-500">已通过</p>
+                                <p class="text-xl font-semibold text-gray-900">156</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-times text-red-500"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-500">已驳回</p>
+                                <p class="text-xl font-semibold text-gray-900">23</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-money-bill-wave text-blue-500"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-500">退款总额</p>
+                                <p class="text-xl font-semibold text-primary">¥12,450</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Card -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">状态筛选</label>
+                            <select id="filterStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">全部</option>
+                                <option value="pending">待审核</option>
+                                <option value="approved">已通过</option>
+                                <option value="rejected">已驳回</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">手机号</label>
+                            <input type="text" id="filterPhone" placeholder="请输入手机号" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">活动名称</label>
+                            <input type="text" id="filterActivity" placeholder="请输入活动名称" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">申请日期</label>
+                            <input type="date" id="filterDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-4 space-x-3">
+                        <button onclick="resetFilter()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-redo mr-2"></i>重置
+                        </button>
+                        <button onclick="applyFilter()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover transition-colors">
+                            <i class="fas fa-search mr-2"></i>查询
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Refund Table -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">订单号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">手机号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">活动/组别</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">退款金额</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">申请时间</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">状态</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">退款原因</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="refundTableBody" class="divide-y divide-gray-200">
+                            <!-- Mock data rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-4">
+                    <div class="text-sm text-gray-500">
+                        共 <span class="font-medium">191</span> 条记录 第 <span class="font-medium">1</span> / <span class="font-medium">20</span> 页
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50" disabled>上一页</button>
+                        <button class="px-3 py-1 bg-primary text-white rounded-lg">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">3</button>
+                        <span class="px-2 text-gray-500">...</span>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">20</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">下一页</button>
+                        <select class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option>10条/页</option>
+                            <option>20条/页</option>
+                            <option>50条/页</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Approve Modal -->
+    <div id="approveModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">审核退款申请</h3>
+                <button onclick="closeApproveModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-gray-500">订单号</p>
+                            <p class="font-mono font-medium" id="modalOrderId">ORD2024010801</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">退款金额</p>
+                            <p class="font-medium text-primary" id="modalRefundAmount">¥150.00</p>
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-gray-500">活动名称</p>
+                            <p id="modalActivity">青少年编程赛 - A组</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">退款原因</label>
+                    <p class="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg" id="modalReason">因个人原因无法参加</p>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">审核备注</label>
+                    <textarea id="approveRemark" rows="3" placeholder="请输入审核备注（可选）" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end px-6 py-4 bg-gray-50 border-t border-gray-200 space-x-3">
+                <button onclick="closeApproveModal()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">取消</button>
+                <button onclick="rejectRefund()" class="px-4 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-colors">
+                    <i class="fas fa-times mr-1"></i>驳回
+                </button>
+                <button onclick="approveRefund()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover transition-colors">
+                    <i class="fas fa-check mr-1"></i>通过并退款
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Modal -->
+    <div id="rejectModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-red-600">驳回退款申请</h3>
+                <button onclick="closeRejectModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">驳回原因 <span class="text-red-500">*</span></label>
+                    <textarea id="rejectReason" rows="3" placeholder="请输入驳回原因" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"></textarea>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                    <p class="text-sm text-amber-700">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        驳回后订单将恢复正常状态，用户可在小程序端查看驳回原因。
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end px-6 py-4 bg-gray-50 border-t border-gray-200 space-x-3">
+                <button onclick="closeRejectModal()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">取消</button>
+                <button onclick="confirmReject()" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
+                    <i class="fas fa-times mr-1"></i>确认驳回
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-900 text-white px-4 py-2 rounded-lg shadow-lg hidden items-center">
+        <i class="fas fa-check-circle text-green-400 mr-2"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script>
+        // Mock data for refunds
+        const refunds = [
+            { id: 'REF001', orderId: 'ORD2024010801', phone: '138****0001', activity: '青少年编程赛', group: 'A组', amount: 150.00, status: 'pending', reason: '因个人原因无法参加', applyTime: '2024-01-08 16:30' },
+            { id: 'REF002', orderId: 'ORD2024010705', phone: '139****0002', activity: '科技研学营', group: 'B组', amount: 299.00, status: 'pending', reason: '时间冲突', applyTime: '2024-01-08 15:20' },
+            { id: 'REF003', orderId: 'ORD2024010702', phone: '150****0003', activity: '机器人挑战赛', group: '入门组', amount: 200.00, status: 'approved', reason: '因病无法参加', applyTime: '2024-01-07 14:10', approveTime: '2024-01-07 16:30' },
+            { id: 'REF004', orderId: 'ORD2024010608', phone: '158****0004', activity: '创意绘画赛', group: '幼儿组', amount: 50.00, status: 'rejected', reason: '重复报名', applyTime: '2024-01-06 11:05', rejectTime: '2024-01-06 14:20' },
+            { id: 'REF005', orderId: 'ORD2024010603', phone: '135****0005', activity: '青少年编程赛', group: 'A组', amount: 150.00, status: 'pending', reason: '家庭紧急情况', applyTime: '2024-01-06 09:30' },
+            { id: 'REF006', orderId: 'ORD2024010502', phone: '136****0006', activity: '科技研学营', group: 'A组', amount: 299.00, status: 'approved', reason: '活动取消', applyTime: '2024-01-05 18:45', approveTime: '2024-01-05 19:00' },
+            { id: 'REF007', orderId: 'ORD2024010501', phone: '137****0007', activity: '编程启蒙班', group: '入门组', amount: 99.00, status: 'rejected', reason: '不符合退款政策', applyTime: '2024-01-05 10:15', rejectTime: '2024-01-05 11:30' },
+        ];
+
+        const statusStyles = {
+            'pending': 'bg-amber-100 text-amber-700',
+            'approved': 'bg-green-100 text-green-700',
+            'rejected': 'bg-red-100 text-red-700'
+        };
+
+        const statusText = {
+            'pending': '待审核',
+            'approved': '已通过',
+            'rejected': '已驳回'
+        };
+
+        let currentRefund = null;
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('refundTableBody');
+            tbody.innerHTML = refunds.map(refund => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 text-sm text-gray-900 font-mono">${refund.orderId}</td>
+                    <td class="px-4 py-3 text-sm text-gray-600">${refund.phone}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">
+                        <div>${refund.activity}</div>
+                        <div class="text-gray-500 text-xs">${refund.group}</div>
+                    </td>
+                    <td class="px-4 py-3 text-sm font-medium text-primary">¥${refund.amount.toFixed(2)}</td>
+                    <td class="px-4 py-3 text-sm text-gray-600">${refund.applyTime}</td>
+                    <td class="px-4 py-3">
+                        <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full ${statusStyles[refund.status]}">${statusText[refund.status]}</span>
+                    </td>
+                    <td class="px-4 py-3 text-sm text-gray-600 max-w-xs truncate" title="${refund.reason}">${refund.reason}</td>
+                    <td class="px-4 py-3 text-sm">
+                        ${refund.status === 'pending' ? `
+                            <button onclick="openApproveModal('${refund.id}')" class="text-primary hover:text-primaryHover mr-3">
+                                <i class="fas fa-check"></i> 审核
+                            </button>
+                        ` : `
+                            <button onclick="viewDetail('${refund.id}')" class="text-gray-500 hover:text-primary">
+                                <i class="fas fa-eye"></i> 查看
+                            </button>
+                        `}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Open approve modal
+        function openApproveModal(refundId) {
+            currentRefund = refunds.find(r => r.id === refundId);
+            document.getElementById('modalOrderId').textContent = currentRefund.orderId;
+            document.getElementById('modalRefundAmount').textContent = '¥' + currentRefund.amount.toFixed(2);
+            document.getElementById('modalActivity').textContent = currentRefund.activity + ' - ' + currentRefund.group;
+            document.getElementById('modalReason').textContent = currentRefund.reason;
+            document.getElementById('approveRemark').value = '';
+            document.getElementById('approveModal').classList.remove('hidden');
+            document.getElementById('approveModal').classList.add('flex');
+        }
+
+        // Close approve modal
+        function closeApproveModal() {
+            document.getElementById('approveModal').classList.add('hidden');
+            document.getElementById('approveModal').classList.remove('flex');
+            currentRefund = null;
+        }
+
+        // Open reject modal
+        function openRejectModal() {
+            closeApproveModal();
+            document.getElementById('rejectModal').classList.remove('hidden');
+            document.getElementById('rejectModal').classList.add('flex');
+            document.getElementById('rejectReason').value = '';
+        }
+
+        // Close reject modal
+        function closeRejectModal() {
+            document.getElementById('rejectModal').classList.add('hidden');
+            document.getElementById('rejectModal').classList.remove('flex');
+        }
+
+        // Approve refund
+        function approveRefund() {
+            if (currentRefund) {
+                currentRefund.status = 'approved';
+                renderTable();
+                closeApproveModal();
+                showToast('退款申请已通过，款项将在1-3个工作日内原路退回');
+            }
+        }
+
+        // Reject refund
+        function rejectRefund() {
+            openRejectModal();
+        }
+
+        // Confirm reject
+        function confirmReject() {
+            const reason = document.getElementById('rejectReason').value.trim();
+            if (!reason) {
+                alert('请输入驳回原因');
+                return;
+            }
+            if (currentRefund) {
+                currentRefund.status = 'rejected';
+                renderTable();
+                closeRejectModal();
+                showToast('退款申请已驳回');
+            }
+        }
+
+        // View detail
+        function viewDetail(refundId) {
+            const refund = refunds.find(r => r.id === refundId);
+            alert(`查看详情：${refund.orderId}\n状态：${statusText[refund.status]}\n原因：${refund.reason}`);
+        }
+
+        // Filter functions
+        function applyFilter() {
+            const status = document.getElementById('filterStatus').value;
+            const phone = document.getElementById('filterPhone').value;
+            const activity = document.getElementById('filterActivity').value;
+            const date = document.getElementById('filterDate').value;
+            
+            console.log('筛选条件:', { status, phone, activity, date });
+            alert('筛选功能演示：已在控制台输出筛选条件');
+        }
+
+        function resetFilter() {
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterPhone').value = '';
+            document.getElementById('filterActivity').value = '';
+            document.getElementById('filterDate').value = '';
+            alert('已重置筛选条件');
+        }
+
+        // Show toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Initialize
+        renderTable();
+    </script>
+</body>
+</html>

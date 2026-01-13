@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报名订单 - 活动管理平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        primaryHover: '#2E9B66',
+                        primaryLight: 'rgba(57, 188, 122, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="h-16 flex items-center px-6 border-b border-gray-200">
+                <i class="fas fa-graduation-cap text-primary text-2xl mr-3"></i>
+                <span class="text-lg font-semibold text-gray-900">活动管理平台</span>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4">
+                <div class="px-4 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">活动中心</p>
+                </div>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-calendar-alt w-5 mr-3"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-form.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-plus-circle w-5 mr-3"></i>
+                    <span>活动发布</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/group-management.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-cubes w-5 mr-3"></i>
+                    <span>组别管理</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">表单引擎</p>
+                </div>
+                <a href="../04_B_Form_Engine_WEB/template-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-list-alt w-5 mr-3"></i>
+                    <span>模板管理</span>
+                </a>
+                <a href="../04_B_Form_Engine_WEB/form-editor.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-edit w-5 mr-3"></i>
+                    <span>表单设计</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">订单财务</p>
+                </div>
+                <a href="order-list.html" class="flex items-center px-6 py-3 bg-primaryLight text-primary transition-colors border-l-4 border-primary">
+                    <i class="fas fa-file-invoice-dollar w-5 mr-3"></i>
+                    <span>报名订单</span>
+                </a>
+                <a href="refund-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-undo w-5 mr-3"></i>
+                    <span>退款审核</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">赛事考务</p>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/award-config.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-trophy w-5 mr-3"></i>
+                    <span>奖项配置</span>
+                </a>
+                <a href="../07_B_Exam_System_Settings_WEB/score-management.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-chart-line w-5 mr-3"></i>
+                    <span>成绩管理</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">系统</p>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/role-permission.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-users-cog w-5 mr-3"></i>
+                    <span>账号权限</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-10 h-10 rounded-full bg-gray-200">
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-900">运营专员</p>
+                        <p class="text-xs text-gray-500">admin@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-6">
+                <!-- Breadcrumb -->
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-home mr-2"></i>
+                    <span>首页</span>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <span class="text-gray-900">订单财务</span>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <span class="text-gray-900">报名订单</span>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button class="px-6 py-3 text-primary border-b-2 border-primary font-medium">报名订单</button>
+                    <button class="px-6 py-3 text-gray-500 hover:text-gray-700">退款审核</button>
+                </div>
+
+                <!-- Filter Card -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">手机号</label>
+                            <input type="text" id="searchPhone" placeholder="请输入手机号" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">活动名称</label>
+                            <input type="text" id="searchActivity" placeholder="请输入活动名称" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">组别</label>
+                            <select id="searchGroup" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">全部</option>
+                                <option value="A组">A组</option>
+                                <option value="B组">B组</option>
+                                <option value="入门组">入门组</option>
+                                <option value="幼儿组">幼儿组</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">订单状态</label>
+                            <select id="searchStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">全部</option>
+                                <option value="待支付">待支付</option>
+                                <option value="已支付">已支付</option>
+                                <option value="已退款">已退款</option>
+                                <option value="已关闭">已关闭</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">支付方式</label>
+                            <select id="searchPayType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">全部</option>
+                                <option value="微信">微信</option>
+                                <option value="支付宝">支付宝</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">日期范围</label>
+                            <div class="flex items-center">
+                                <input type="date" id="searchDateStart" class="w-full px-3 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                <span class="px-2 text-gray-500">-</span>
+                                <input type="date" id="searchDateEnd" class="w-full px-3 py-2 border border-gray-300 rounded-r-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-4 space-x-3">
+                        <button onclick="resetSearch()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-redo mr-2"></i>重置
+                        </button>
+                        <button onclick="searchOrders()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover transition-colors">
+                            <i class="fas fa-search mr-2"></i>查询
+                        </button>
+                        <button onclick="openExportModal()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-download mr-2"></i>导出
+                        </button>
+                        <button onclick="batchExport()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-file-export mr-2"></i>批量导出
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-4 py-3 text-left">
+                                    <input type="checkbox" id="selectAll" onchange="toggleSelectAll()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                                </th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">订单号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">手机号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">活动名称</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">组别</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">金额</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">状态</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">支付方式</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">下单时间</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody" class="divide-y divide-gray-200">
+                            <!-- Mock data rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-4">
+                    <div class="text-sm text-gray-500">
+                        共 <span class="font-medium">1250</span> 条记录 第 <span class="font-medium">1</span> / <span class="font-medium">125</span> 页
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50" disabled>上一页</button>
+                        <button class="px-3 py-1 bg-primary text-white rounded-lg">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">3</button>
+                        <span class="px-2 text-gray-500">...</span>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">125</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">下一页</button>
+                        <select class="px-3 py-1 border border-gray-300 rounded-lg text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option>10条/页</option>
+                            <option>20条/页</option>
+                            <option>50条/页</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">导出订单数据</h3>
+                <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">导出范围</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="exportScope" value="all" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">全部订单</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="exportScope" value="filtered" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">当前筛选结果</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="exportScope" value="selected" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">仅选中的订单（已选择 <span id="selectedCount">0</span> 条）</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">导出字段</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="basic" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">订单基本信息</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="phone" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">手机号</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="activity" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">活动名称</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="group" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">组别</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="amount" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">金额信息</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="time" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">下单时间</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="payType" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">支付方式</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="status" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">订单状态</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="exportField" value="refund" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">退款信息</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">导出格式</label>
+                    <div class="flex space-x-4">
+                        <label class="flex items-center">
+                            <input type="radio" name="exportFormat" value="xlsx" checked class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">Excel (.xlsx)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="exportFormat" value="csv" class="mr-2 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-700">CSV (.csv)</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">文件名称</label>
+                    <input type="text" value="订单数据_20240113" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                </div>
+            </div>
+            <div class="flex justify-end px-6 py-4 bg-gray-50 border-t border-gray-200 space-x-3">
+                <button onclick="closeExportModal()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">取消</button>
+                <button onclick="startExport()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover transition-colors">开始导出</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock data for orders
+        const orders = [
+            { id: 'ORD2024010801', phone: '138****0001', activity: '青少年编程赛', group: 'A组', amount: 150.00, status: '已支付', payType: '微信', date: '2024-01-08 14:30' },
+            { id: 'ORD2024010802', phone: '139****0002', activity: '科技研学营', group: 'B组', amount: 299.00, status: '待支付', payType: '支付宝', date: '2024-01-08 13:20' },
+            { id: 'ORD2024010803', phone: '150****0003', activity: '机器人挑战赛', group: 'A组', amount: 200.00, status: '已退款', payType: '微信', date: '2024-01-08 12:15' },
+            { id: 'ORD2024010804', phone: '158****0004', activity: '编程启蒙班', group: '入门组', amount: 99.00, status: '已关闭', payType: '-', date: '2024-01-08 11:10' },
+            { id: 'ORD2024010805', phone: '135****0005', activity: '创意绘画赛', group: '幼儿组', amount: 50.00, status: '已支付', payType: '支付宝', date: '2024-01-08 10:05' },
+            { id: 'ORD2024010701', phone: '136****0006', activity: '青少年编程赛', group: 'B组', amount: 150.00, status: '已支付', payType: '微信', date: '2024-01-07 16:45' },
+            { id: 'ORD2024010702', phone: '137****0007', activity: '科技研学营', group: 'A组', amount: 299.00, status: '已支付', payType: '支付宝', date: '2024-01-07 15:30' },
+            { id: 'ORD2024010703', phone: '139****0008', activity: '机器人挑战赛', group: '入门组', amount: 200.00, status: '待支付', payType: '微信', date: '2024-01-07 14:20' },
+            { id: 'ORD2024010601', phone: '150****0009', activity: '编程启蒙班', group: 'A组', amount: 99.00, status: '已支付', payType: '微信', date: '2024-01-06 11:15' },
+            { id: 'ORD2024010602', phone: '158****0010', activity: '创意绘画赛', group: 'B组', amount: 50.00, status: '已退款', payType: '支付宝', date: '2024-01-06 09:45' },
+        ];
+
+        // Status badge styles
+        const statusStyles = {
+            '已支付': 'bg-green-100 text-green-700',
+            '待支付': 'bg-amber-100 text-amber-700',
+            '已退款': 'bg-blue-100 text-blue-700',
+            '已关闭': 'bg-gray-100 text-gray-700'
+        };
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('orderTableBody');
+            tbody.innerHTML = orders.map((order, index) => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3">
+                        <input type="checkbox" class="order-checkbox rounded border-gray-300 text-primary focus:ring-primary" data-id="${order.id}">
+                    </td>
+                    <td class="px-4 py-3 text-sm text-gray-900 font-mono">${order.id}</td>
+                    <td class="px-4 py-3 text-sm text-gray-600">${order.phone}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">${order.activity}</td>
+                    <td class="px-4 py-3 text-sm text-gray-600">${order.group}</td>
+                    <td class="px-4 py-3 text-sm font-medium text-gray-900">¥${order.amount.toFixed(2)}</td>
+                    <td class="px-4 py-3">
+                        <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full ${statusStyles[order.status]}">${order.status}</span>
+                    </td>
+                    <td class="px-4 py-3 text-sm text-gray-600">${order.payType}</td>
+                    <td class="px-4 py-3 text-sm text-gray-600">${order.date}</td>
+                    <td class="px-4 py-3 text-sm">
+                        <a href="order-detail.html?id=${order.id}" class="text-primary hover:text-primaryHover mr-3">
+                            <i class="fas fa-eye"></i> 查看
+                        </a>
+                        <button onclick="exportSingleOrder('${order.id}')" class="text-gray-500 hover:text-primary">
+                            <i class="fas fa-download"></i> 导出
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Search function
+        function searchOrders() {
+            const phone = document.getElementById('searchPhone').value;
+            const activity = document.getElementById('searchActivity').value;
+            const group = document.getElementById('searchGroup').value;
+            const status = document.getElementById('searchStatus').value;
+            const payType = document.getElementById('searchPayType').value;
+            const dateStart = document.getElementById('searchDateStart').value;
+            const dateEnd = document.getElementById('searchDateEnd').value;
+
+            console.log('搜索条件:', { phone, activity, group, status, payType, dateStart, dateEnd });
+            alert('搜索功能演示：已在控制台输出搜索条件');
+        }
+
+        // Reset search
+        function resetSearch() {
+            document.getElementById('searchPhone').value = '';
+            document.getElementById('searchActivity').value = '';
+            document.getElementById('searchGroup').value = '';
+            document.getElementById('searchStatus').value = '';
+            document.getElementById('searchPayType').value = '';
+            document.getElementById('searchDateStart').value = '';
+            document.getElementById('searchDateEnd').value = '';
+            alert('已重置搜索条件');
+        }
+
+        // Export modal
+        function openExportModal() {
+            document.getElementById('exportModal').classList.remove('hidden');
+            document.getElementById('exportModal').classList.add('flex');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.add('hidden');
+            document.getElementById('exportModal').classList.remove('flex');
+        }
+
+        function startExport() {
+            const scope = document.querySelector('input[name="exportScope"]:checked').value;
+            const format = document.querySelector('input[name="exportFormat"]:checked').value;
+            const fields = Array.from(document.querySelectorAll('input[name="exportField"]:checked')).map(cb => cb.value);
+            
+            console.log('导出参数:', { scope, format, fields });
+            closeExportModal();
+            alert(`导出成功！\n范围：${scope}\n格式：${format}\n字段：${fields.length}个`);
+        }
+
+        // Batch export
+        function batchExport() {
+            const selected = document.querySelectorAll('.order-checkbox:checked');
+            if (selected.length === 0) {
+                alert('请先选择要导出的订单');
+                return;
+            }
+            alert(`批量导出 ${selected.length} 条订单`);
+        }
+
+        // Export single order
+        function exportSingleOrder(orderId) {
+            alert(`导出订单：${orderId}`);
+        }
+
+        // Select all
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll').checked;
+            document.querySelectorAll('.order-checkbox').forEach(cb => {
+                cb.checked = selectAll;
+            });
+            updateSelectedCount();
+        }
+
+        // Update selected count
+        function updateSelectedCount() {
+            const count = document.querySelectorAll('.order-checkbox:checked').length;
+            document.getElementById('selectedCount').textContent = count;
+        }
+
+        // Event listeners
+        document.querySelectorAll('.order-checkbox').forEach(cb => {
+            cb.addEventListener('change', updateSelectedCount);
+        });
+
+        // Initialize
+        renderTable();
+    </script>
+</body>
+</html>

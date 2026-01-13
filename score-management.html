@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩管理 - 云中苏大管理平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        'primary-hover': '#2E9B66',
+                        'primary-light': 'rgba(57, 188, 122, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        .font-mono-numeric { font-variant-numeric: tabular-nums; }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .step { opacity: 0.4; }
+        .step.active { opacity: 1; }
+        .step.completed { opacity: 1; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="h-16 flex items-center px-6 border-b border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cloud text-white text-sm"></i>
+                    </div>
+                    <span class="font-semibold text-gray-900">云中苏大管理平台</span>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4">
+                <div class="px-4 mb-2">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">活动中心</span>
+                </div>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-calendar-alt w-5 text-center"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-form.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-plus-circle w-5 text-center"></i>
+                    <span>活动发布</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/group-management.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-cubes w-5 text-center"></i>
+                    <span>组别管理</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">表单引擎</span>
+                </div>
+                <a href="../04_B_Form_Engine_WEB/template-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-list-alt w-5 text-center"></i>
+                    <span>模板管理</span>
+                </a>
+                <a href="../04_B_Form_Engine_WEB/form-editor.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-edit w-5 text-center"></i>
+                    <span>表单设计</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">订单财务</span>
+                </div>
+                <a href="../06_B_Order_Finance_Center_WEB/order-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-file-invoice-dollar w-5 text-center"></i>
+                    <span>报名订单</span>
+                </a>
+                <a href="../06_B_Order_Finance_Center_WEB/refund-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-undo w-5 text-center"></i>
+                    <span>退款审核</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">赛事考务</span>
+                </div>
+                <a href="award-config.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-trophy w-5 text-center"></i>
+                    <span>奖项配置</span>
+                </a>
+                <a href="score-management.html" class="flex items-center gap-3 px-6 py-3 text-primary bg-primary-light border-r-4 border-primary transition-colors">
+                    <i class="fas fa-chart-line w-5 text-center"></i>
+                    <span>成绩管理</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">系统设置</span>
+                </div>
+                <a href="role-permission.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-users-cog w-5 text-center"></i>
+                    <span>账号权限</span>
+                </a>
+            </nav>
+            <div class="border-t border-gray-200 p-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-10 h-10 rounded-full bg-gray-100">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate">管理员</p>
+                        <p class="text-xs text-gray-500 truncate">admin@yunzhongsuda.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-6">
+                <!-- 面包屑 -->
+                <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                    <span>首页</span>
+                    <i class="fas fa-chevron-right text-xs"></i>
+                    <span>赛事考务</span>
+                    <i class="fas fa-chevron-right text-xs"></i>
+                    <span class="text-gray-900 font-medium">成绩管理</span>
+                </div>
+
+                <!-- Tab切换 -->
+                <div class="flex items-center gap-6 border-b border-gray-200 mb-6">
+                    <button class="px-4 py-3 text-gray-500 hover:text-gray-700" onclick="location.href='award-config.html'">奖项配置</button>
+                    <button class="px-4 py-3 text-primary border-b-2 border-primary font-medium">成绩管理</button>
+                </div>
+
+                <!-- 查询筛选区 -->
+                <div class="bg-white rounded-lg border border-gray-200 p-4 mb-4">
+                    <div class="grid grid-cols-5 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">所属活动</label>
+                            <select id="activitySelect" class="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">请选择活动</option>
+                                <option value="1" selected>2024年春季数学竞赛</option>
+                                <option value="2">2024年春季英语竞赛</option>
+                                <option value="3">2024年科技创新大赛</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                            <input type="text" id="studentName" placeholder="请输入姓名" class="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">手机号</label>
+                            <input type="text" id="phone" placeholder="请输入手机号" class="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">奖项</label>
+                            <select id="awardFilter" class="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">全部</option>
+                                <option value="1">一等奖</option>
+                                <option value="2">二等奖</option>
+                                <option value="3">三等奖</option>
+                                <option value="4">优胜奖</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">导入状态</label>
+                            <select id="importStatus" class="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">全部</option>
+                                <option value="success">成功</option>
+                                <option value="pending">待处理</option>
+                                <option value="failed">匹配失败</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3 mt-4">
+                        <button onclick="resetFilter()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-redo-alt mr-1"></i>重置
+                        </button>
+                        <button onclick="searchScores()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors">
+                            <i class="fas fa-search mr-1"></i>搜索
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 操作按钮区 -->
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <button onclick="openImportModal()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors">
+                            <i class="fas fa-file-import mr-1"></i>导入成绩
+                        </button>
+                        <button onclick="exportScores()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-download mr-1"></i>导出
+                        </button>
+                        <button onclick="downloadTemplate()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-file-download mr-1"></i>模板下载
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 数据列表 -->
+                <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="w-10 px-4 py-3 text-left">
+                                    <input type="checkbox" id="selectAll" onchange="toggleSelectAll()" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                                </th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">姓名</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">手机号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">奖项</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">证书编号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">导入状态</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">导入时间</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreTableBody">
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <input type="checkbox" class="row-select w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" onchange="updateBatchBtn()">
+                                </td>
+                                <td class="px-4 py-3 text-sm font-medium text-gray-900">张三</td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0018</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">一等奖</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">ZS2024001001</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">成功</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">2024-01-10</td>
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="openDetailModal(1)" class="text-blue-600 hover:text-blue-800 text-sm">
+                                            <i class="fas fa-eye"></i> 查看
+                                        </button>
+                                        <span class="text-gray-300">|</span>
+                                        <button onclick="deleteScore(1)" class="text-red-600 hover:text-red-800 text-sm">
+                                            <i class="fas fa-trash-alt"></i> 删除
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <input type="checkbox" class="row-select w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" onchange="updateBatchBtn()">
+                                </td>
+                                <td class="px-4 py-3 text-sm font-medium text-gray-900">李四</td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0019</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">二等奖</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">ZS2024001002</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">成功</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">2024-01-10</td>
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="openDetailModal(2)" class="text-blue-600 hover:text-blue-800 text-sm">
+                                            <i class="fas fa-eye"></i> 查看
+                                        </button>
+                                        <span class="text-gray-300">|</span>
+                                        <button onclick="deleteScore(2)" class="text-red-600 hover:text-red-800 text-sm">
+                                            <i class="fas fa-trash-alt"></i> 删除
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <input type="checkbox" class="row-select w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" onchange="updateBatchBtn()">
+                                </td>
+                                <td class="px-4 py-3 text-sm font-medium text-gray-900">王五</td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0020</td>
+                                <td class="px-4 py-3 text-sm text-gray-400">-</td>
+                                <td class="px-4 py-3 text-sm text-gray-400">-</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">待处理</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">2024-01-10</td>
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="openDetailModal(3)" class="text-blue-600 hover:text-blue-800 text-sm">
+                                            <i class="fas fa-eye"></i> 查看
+                                        </button>
+                                        <span class="text-gray-300">|</span>
+                                        <button onclick="deleteScore(3)" class="text-red-600 hover:text-red-800 text-sm">
+                                            <i class="fas fa-trash-alt"></i> 删除
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <input type="checkbox" class="row-select w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" onchange="updateBatchBtn()">
+                                </td>
+                                <td class="px-4 py-3 text-sm font-medium text-gray-900">赵六</td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0021</td>
+                                <td class="px-4 py-3 text-sm text-gray-400">-</td>
+                                <td class="px-4 py-3 text-sm text-gray-400">-</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">匹配失败</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">2024-01-10</td>
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="openDetailModal(4)" class="text-blue-600 hover:text-blue-800 text-sm">
+                                            <i class="fas fa-eye"></i> 查看
+                                        </button>
+                                        <span class="text-gray-300">|</span>
+                                        <button onclick="deleteScore(4)" class="text-red-600 hover:text-red-800 text-sm">
+                                            <i class="fas fa-trash-alt"></i> 删除
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 分页组件 -->
+                <div class="flex items-center justify-between mt-4">
+                    <div class="text-sm text-gray-500">
+                        共 <span class="font-medium">156</span> 条记录
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-50" disabled>上一页</button>
+                        <button class="px-3 py-1 bg-primary text-white rounded text-sm">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-600 hover:bg-gray-50">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-600 hover:bg-gray-50">3</button>
+                        <span class="text-gray-500">...</span>
+                        <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-600 hover:bg-gray-50">16</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded text-sm text-gray-600 hover:bg-gray-50">下一页</button>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                        <span>每页</span>
+                        <select class="w-16 h-8 border border-gray-300 rounded px-1">
+                            <option selected>10</option>
+                            <option>20</option>
+                            <option>50</option>
+                        </select>
+                        <span>条</span>
+                    </div>
+                </div>
+
+                <!-- 导入统计 -->
+                <div class="mt-4 bg-blue-50 rounded-lg px-4 py-3 flex items-center gap-6">
+                    <span class="text-sm font-medium text-gray-700">导入统计：</span>
+                    <span class="text-sm text-green-600"><i class="fas fa-check-circle mr-1"></i>成功 142 条</span>
+                    <span class="text-sm text-amber-600"><i class="fas fa-clock mr-1"></i>待处理 8 条</span>
+                    <span class="text-sm text-red-600"><i class="fas fa-times-circle mr-1"></i>匹配失败 6 条</span>
+                </div>
+
+                <!-- 底部版权 -->
+                <div class="text-center text-xs text-gray-400 mt-6">
+                    copyright(c) 2024 云中苏大
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 导入向导弹窗 -->
+    <div id="importModal" class="modal fixed inset-0 bg-black/50 z-50 items-center justify-center">
+        <div class="bg-white rounded-lg w-[700px] max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">导入成绩数据 <span class="text-sm font-normal text-gray-500">(步骤 <span id="stepNum">1</span>/4)</span></h3>
+                <button onclick="closeImportModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- 步骤指示器 -->
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                <div class="flex items-center justify-center gap-4">
+                    <div id="step1Indicator" class="step active flex items-center gap-2">
+                        <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium">1</div>
+                        <span class="text-sm font-medium text-primary">选择活动</span>
+                    </div>
+                    <div class="w-16 h-0.5 bg-gray-300"></div>
+                    <div id="step2Indicator" class="step flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm font-medium">2</div>
+                        <span class="text-sm font-medium text-gray-500">上传文件</span>
+                    </div>
+                    <div class="w-16 h-0.5 bg-gray-300"></div>
+                    <div id="step3Indicator" class="step flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm font-medium">3</div>
+                        <span class="text-sm font-medium text-gray-500">列映射</span>
+                    </div>
+                    <div class="w-16 h-0.5 bg-gray-300"></div>
+                    <div id="step4Indicator" class="step flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm font-medium">4</div>
+                        <span class="text-sm font-medium text-gray-500">预览确认</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步骤1：选择活动 -->
+            <div id="step1Content" class="p-6">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">请选择要导入成绩的活动：</label>
+                    <select id="importActivity" class="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        <option value="">请选择活动</option>
+                        <option value="1" selected>2024年春季数学竞赛</option>
+                        <option value="2">2024年春季英语竞赛</option>
+                        <option value="3">2024年科技创新大赛</option>
+                    </select>
+                </div>
+                <hr class="my-6">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">上传Excel文件：</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-colors cursor-pointer">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+                        <p class="text-gray-600 mb-2">将文件拖拽到此处，或 <span class="text-primary">点击上传</span></p>
+                        <p class="text-xs text-gray-400">支持 .xlsx, .xls 格式，最大 10MB</p>
+                        <input type="file" class="hidden" accept=".xlsx,.xls" onchange="handleFileUpload(event)">
+                    </div>
+                </div>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-file-excel mr-1"></i> 模版文件：<a href="#" class="text-primary hover:underline" onclick="downloadTemplate()">下载标准导入模板</a>
+                </div>
+            </div>
+
+            <!-- 步骤2：列映射 -->
+            <div id="step2Content" class="p-6 hidden">
+                <p class="text-sm font-medium text-gray-700 mb-4">请将Excel列与系统字段进行映射：</p>
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">Excel表头</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">系统字段</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600">报名手机号</td>
+                                <td class="px-4 py-3 text-sm">
+                                    <select class="w-full h-8 px-2 border border-gray-300 rounded text-sm">
+                                        <option value="phone" selected>手机号 *</option>
+                                    </select>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-green-600"><i class="fas fa-check-circle"></i> 已匹配</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600">学员姓名</td>
+                                <td class="px-4 py-3 text-sm">
+                                    <select class="w-full h-8 px-2 border border-gray-300 rounded text-sm">
+                                        <option value="name" selected>姓名 *</option>
+                                    </select>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-green-600"><i class="fas fa-check-circle"></i> 已匹配</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600">获得奖项</td>
+                                <td class="px-4 py-3 text-sm">
+                                    <select class="w-full h-8 px-2 border border-gray-300 rounded text-sm">
+                                        <option value="award" selected>奖项</option>
+                                    </select>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-green-600"><i class="fas fa-check-circle"></i> 已匹配</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600">证书编号</td>
+                                <td class="px-4 py-3 text-sm">
+                                    <select class="w-full h-8 px-2 border border-gray-300 rounded text-sm">
+                                        <option value="">-- 请选择 --</option>
+                                        <option value="cert_no">证书编号</option>
+                                    </select>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-400">未匹配</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-400 mt-4">* 为必填字段，必须完成映射</p>
+            </div>
+
+            <!-- 步骤3：预览确认 -->
+            <div id="step3Content" class="p-6 hidden">
+                <p class="text-sm font-medium text-gray-700 mb-4">数据预览与匹配结果：</p>
+                <div class="border border-gray-200 rounded-lg overflow-hidden mb-4">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">手机号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">姓名</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">奖项</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">证书编号</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">匹配状态</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0018</td>
+                                <td class="px-4 py-3 text-sm text-gray-900">张三</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">一等奖</td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">自动</td>
+                                <td class="px-4 py-3 text-sm text-green-600"><i class="fas fa-check mr-1"></i>匹配成功</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0019</td>
+                                <td class="px-4 py-3 text-sm text-gray-900">李四</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">二等奖</td>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">ZS001</td>
+                                <td class="px-4 py-3 text-sm text-green-600"><i class="fas fa-check mr-1"></i>匹配成功</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0020</td>
+                                <td class="px-4 py-3 text-sm text-gray-900">王五</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">三等奖</td>
+                                <td class="px-4 py-3 text-sm text-gray-400">-</td>
+                                <td class="px-4 py-3 text-sm text-amber-600"><i class="fas fa-exclamation-triangle mr-1"></i>奖项未配置</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-600 font-mono-numeric">138****0021</td>
+                                <td class="px-4 py-3 text-sm text-gray-900">赵六</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">优秀奖</td>
+                                <td class="px-4 py-3 text-sm text-gray-400">-</td>
+                                <td class="px-4 py-3 text-sm text-red-600"><i class="fas fa-times mr-1"></i>用户未找到</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <p class="text-sm font-medium text-gray-700 mb-2">匹配结果统计：</p>
+                    <div class="grid grid-cols-4 gap-4 text-center">
+                        <div>
+                            <p class="text-2xl font-bold text-gray-900">156</p>
+                            <p class="text-xs text-gray-500">总记录数</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-green-600">142</p>
+                            <p class="text-xs text-gray-500">匹配成功 (91.0%)</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-amber-600">8</p>
+                            <p class="text-xs text-gray-500">需人工处理 (5.1%)</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-red-600">6</p>
+                            <p class="text-xs text-gray-500">匹配失败 (3.9%)</p>
+                        </div>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded">
+                    <span class="text-sm text-gray-600">跳过匹配失败的数据，仅导入成功记录</span>
+                </label>
+            </div>
+
+            <!-- 步骤4：完成 -->
+            <div id="step4Content" class="p-6 hidden">
+                <p class="text-sm font-medium text-gray-700 mb-4">确认导入信息：</p>
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="text-gray-500">活动名称：</span>
+                            <span class="font-medium">2024年春季数学竞赛</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500">文件名称：</span>
+                            <span class="font-medium">成绩导入_20240110.xlsx</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span class="text-gray-500">导入模式：</span>
+                            <span class="font-medium">覆盖导入（同名用户）</span>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="text-sm">
+                        <p class="font-medium text-gray-700 mb-2">即将导入：</p>
+                        <ul class="space-y-1 text-gray-600">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>成功匹配：142 条</li>
+                            <li><i class="fas fa-clock text-amber-500 mr-2"></i>待人工处理：8 条（将跳过）</li>
+                            <li><i class="fas fa-times text-red-500 mr-2"></i>匹配失败：6 条（将跳过）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                    <p class="text-sm font-medium text-red-700 mb-2"><i class="fas fa-exclamation-triangle mr-1"></i>重要提示：</p>
+                    <ul class="text-xs text-red-600 space-y-1">
+                        <li>1. 覆盖导入将更新已存在用户的成绩记录</li>
+                        <li>2. 证书编号重复时将自动生成新的唯一编号</li>
+                        <li>3. 导入完成后不可撤销，请确认数据正确</li>
+                    </ul>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" id="importConfirm" class="w-4 h-4 text-primary border-gray-300 rounded">
+                    <span class="text-sm text-gray-600">我已确认以上导入信息，同意执行导入操作</span>
+                </label>
+            </div>
+
+            <div class="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50">
+                <button id="prevBtn" onclick="prevStep()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors hidden">
+                    <i class="fas fa-arrow-left mr-1"></i>上一步
+                </button>
+                <div class="flex-1"></div>
+                <button onclick="closeImportModal()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">取消</button>
+                <button id="nextBtn" onclick="nextStep()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors ml-3">下一步 <i class="fas fa-arrow-right ml-1"></i></button>
+                <button id="importBtn" onclick="confirmImport()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors ml-3 hidden">确认导入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成绩详情弹窗 -->
+    <div id="detailModal" class="modal fixed inset-0 bg-black/50 z-50 items-center justify-center">
+        <div class="bg-white rounded-lg w-[600px] max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">成绩详情 - 张三</h3>
+                <button onclick="closeDetailModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <!-- 基本信息 -->
+                <div class="mb-6">
+                    <h4 class="text-sm font-medium text-gray-700 mb-3 pb-2 border-b">基本信息</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-gray-500 text-sm">姓名：</span>
+                            <span class="text-gray-900 text-sm font-medium">张三</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">手机号：</span>
+                            <span class="text-gray-900 text-sm font-medium">138****0018</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">所属活动：</span>
+                            <span class="text-gray-900 text-sm font-medium">2024年春季数学竞赛</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">报名组别：</span>
+                            <span class="text-gray-900 text-sm font-medium">小学A组</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成绩信息 -->
+                <div class="mb-6">
+                    <h4 class="text-sm font-medium text-gray-700 mb-3 pb-2 border-b">成绩信息</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-gray-500 text-sm">获得奖项：</span>
+                            <span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">一等奖</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">证书编号：</span>
+                            <span class="text-gray-900 text-sm font-mono-numeric">ZS2024001001</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">导入时间：</span>
+                            <span class="text-gray-900 text-sm font-medium">2024-01-10 14:30:25</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">导入状态：</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">成功</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 证书预览 -->
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-3 pb-2 border-b">证书预览</h4>
+                    <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-lg p-6 border border-amber-200">
+                        <div class="aspect-[1.4/1] bg-white rounded shadow-lg flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center p-8">
+                                    <div class="w-16 h-16 mx-auto mb-4 bg-primary rounded-full flex items-center justify-center">
+                                        <i class="fas fa-certificate text-white text-2xl"></i>
+                                    </div>
+                                    <h2 class="text-2xl font-bold text-gray-900 mb-2">荣誉证书</h2>
+                                    <p class="text-gray-600 mb-4">恭喜</p>
+                                    <p class="text-xl font-bold text-primary mb-4">张三</p>
+                                    <p class="text-gray-600 mb-2">在2024年春季数学竞赛中荣获</p>
+                                    <p class="text-lg font-bold text-amber-600 mb-4">一等奖</p>
+                                    <p class="text-xs text-gray-400">证书编号：ZS2024001001</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4 mt-4">
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors">
+                                <i class="fas fa-download mr-1"></i>下载证书
+                            </button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                                <i class="fas fa-redo mr-1"></i>重新生成
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-end px-6 py-4 border-t border-gray-200 bg-gray-50">
+                <button onclick="closeDetailModal()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        // 打开导入弹窗
+        function openImportModal() {
+            currentStep = 1;
+            updateStepUI();
+            document.getElementById('importModal').classList.add('active');
+        }
+
+        // 关闭导入弹窗
+        function closeImportModal() {
+            document.getElementById('importModal').classList.remove('active');
+        }
+
+        // 更新步骤UI
+        function updateStepUI() {
+            // 更新步骤指示器
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById('step' + i + 'Indicator');
+                const dot = indicator.querySelector('div');
+                const text = indicator.querySelector('span:last-child');
+                
+                dot.classList.remove('bg-primary', 'bg-gray-300');
+                text.classList.remove('text-primary', 'text-gray-500');
+                
+                if (i === currentStep) {
+                    dot.classList.add('bg-primary');
+                    text.classList.add('text-primary');
+                } else if (i < currentStep) {
+                    dot.classList.add('bg-primary');
+                    text.classList.add('text-primary');
+                } else {
+                    dot.classList.add('bg-gray-300');
+                    text.classList.add('text-gray-500');
+                }
+            }
+
+            // 更新步骤内容
+            for (let i = 1; i <= 4; i++) {
+                const content = document.getElementById('step' + i + 'Content');
+                if (content) {
+                    content.classList.toggle('hidden', i !== currentStep);
+                }
+            }
+
+            document.getElementById('stepNum').textContent = currentStep;
+
+            // 更新按钮
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const importBtn = document.getElementById('importBtn');
+
+            prevBtn.classList.toggle('hidden', currentStep === 1);
+            nextBtn.classList.toggle('hidden', currentStep === 4);
+            importBtn.classList.toggle('hidden', currentStep !== 4);
+
+            if (currentStep === 4) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        // 下一步
+        function nextStep() {
+            if (currentStep < 4) {
+                currentStep++;
+                updateStepUI();
+            }
+        }
+
+        // 上一步
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepUI();
+            }
+        }
+
+        // 处理文件上传
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                alert('文件 "' + file.name + '" 上传成功！');
+                // 模拟自动跳转到步骤2
+                currentStep = 2;
+                updateStepUI();
+            }
+        }
+
+        // 确认导入
+        function confirmImport() {
+            const confirm = document.getElementById('importConfirm').checked;
+            if (!confirm) {
+                alert('请先勾选确认复选框');
+                return;
+            }
+            closeImportModal();
+            alert('导入成功！共导入 142 条成绩记录。');
+            console.log('执行导入操作');
+        }
+
+        // 打开详情弹窗
+        function openDetailModal(id) {
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        // 关闭详情弹窗
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // 删除成绩
+        function deleteScore(id) {
+            if (confirm('确定要删除该成绩记录吗？')) {
+                alert('删除成功！');
+                console.log('删除成绩 ID:', id);
+            }
+        }
+
+        // 全选复选框
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll');
+            document.querySelectorAll('.row-select').forEach(cb => cb.checked = selectAll.checked);
+            updateBatchBtn();
+        }
+
+        // 更新批量按钮状态
+        function updateBatchBtn() {
+            const checkedCount = document.querySelectorAll('.row-select:checked').length;
+            // 更新批量操作按钮状态
+        }
+
+        // 搜索
+        function searchScores() {
+            console.log('搜索成绩');
+            alert('搜索完成！');
+        }
+
+        // 重置筛选
+        function resetFilter() {
+            document.getElementById('activitySelect').value = '';
+            document.getElementById('studentName').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('awardFilter').value = '';
+            document.getElementById('importStatus').value = '';
+            console.log('重置筛选条件');
+        }
+
+        // 导出成绩
+        function exportScores() {
+            alert('导出成功！');
+            console.log('导出成绩');
+        }
+
+        // 下载模板
+        function downloadTemplate() {
+            alert('模板下载成功！');
+            console.log('下载模板');
+        }
+
+        // 点击遮罩关闭弹窗
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

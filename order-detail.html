@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单详情 - 活动管理平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        primaryHover: '#2E9B66',
+                        primaryLight: 'rgba(57, 188, 122, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="h-16 flex items-center px-6 border-b border-gray-200">
+                <i class="fas fa-graduation-cap text-primary text-2xl mr-3"></i>
+                <span class="text-lg font-semibold text-gray-900">活动管理平台</span>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4">
+                <div class="px-4 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">活动中心</p>
+                </div>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-calendar-alt w-5 mr-3"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/activity-form.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-plus-circle w-5 mr-3"></i>
+                    <span>活动发布</span>
+                </a>
+                <a href="../05_B_Activity_Inventory_Management_WEB/group-management.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-cubes w-5 mr-3"></i>
+                    <span>组别管理</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">表单引擎</p>
+                </div>
+                <a href="../04_B_Form_Engine_WEB/template-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-list-alt w-5 mr-3"></i>
+                    <span>模板管理</span>
+                </a>
+                <a href="../04_B_Form_Engine_WEB/form-editor.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-edit w-5 mr-3"></i>
+                    <span>表单设计</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">订单财务</p>
+                </div>
+                <a href="order-list.html" class="flex items-center px-6 py-3 bg-primaryLight text-primary transition-colors border-l-4 border-primary">
+                    <i class="fas fa-file-invoice-dollar w-5 mr-3"></i>
+                    <span>报名订单</span>
+                </a>
+                <a href="refund-list.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-undo w-5 mr-3"></i>
+                    <span>退款审核</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">赛事考务</p>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/award-config.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-trophy w-5 mr-3"></i>
+                    <span>奖项配置</span>
+                </a>
+                <a href="../07_B_Exam_System_Settings_WEB/score-management.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-chart-line w-5 mr-3"></i>
+                    <span>成绩管理</span>
+                </a>
+                <div class="px-4 pt-6 pb-2">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">系统</p>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/role-permission.html" class="flex items-center px-6 py-3 text-gray-600 hover:bg-primaryLight hover:text-primary transition-colors border-l-4 border-transparent">
+                    <i class="fas fa-users-cog w-5 mr-3"></i>
+                    <span>账号权限</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-10 h-10 rounded-full bg-gray-200">
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-900">运营专员</p>
+                        <p class="text-xs text-gray-500">admin@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-6">
+                <!-- Breadcrumb -->
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-home mr-2"></i>
+                    <span>首页</span>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <span>订单财务</span>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <a href="order-list.html" class="hover:text-primary">报名订单</a>
+                    <i class="fas fa-chevron-right mx-2 text-gray-400"></i>
+                    <span class="text-gray-900">订单详情</span>
+                </div>
+
+                <!-- Back Button -->
+                <a href="order-list.html" class="inline-flex items-center text-gray-600 hover:text-primary mb-4">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    返回列表
+                </a>
+
+                <!-- Order Info Header -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <h1 class="text-lg font-semibold text-gray-900 mr-3">订单信息</h1>
+                            <span class="inline-flex px-3 py-1 text-sm font-medium rounded-full bg-green-100 text-green-700">已支付</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="copyOrderNo()" class="px-3 py-1 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 text-sm">
+                                <i class="fas fa-copy mr-1"></i>复制
+                            </button>
+                            <button onclick="exportOrder()" class="px-3 py-1 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 text-sm">
+                                <i class="fas fa-download mr-1"></i>导出
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-mono text-gray-900 mb-2">ORD2024010801</div>
+                </div>
+
+                <!-- Basic Info -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <h2 class="text-base font-semibold text-gray-900 mb-4 pb-3 border-b border-gray-200">基本信息</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">订单状态</p>
+                            <p class="text-sm font-medium text-gray-900">
+                                <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">已支付</span>
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">支付方式</p>
+                            <p class="text-sm font-medium text-gray-900"><i class="fab fa-weixin text-green-500 mr-1"></i>微信</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">订单金额</p>
+                            <p class="text-lg font-semibold text-primary">¥150.00</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">下单时间</p>
+                            <p class="text-sm font-medium text-gray-900">2024-01-08 14:30:25</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">支付时间</p>
+                            <p class="text-sm font-medium text-gray-900">2024-01-08 14:32:10</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">活动名称</p>
+                            <p class="text-sm font-medium text-gray-900">青少年编程赛</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">组别</p>
+                            <p class="text-sm font-medium text-gray-900">A组</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">报名手机</p>
+                            <p class="text-sm font-medium text-gray-900">138****0001 <i class="fas fa-check-circle text-green-500 ml-1" title="已验证"></i></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">报名时间</p>
+                            <p class="text-sm font-medium text-gray-900">2024-01-08 14:30</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Data -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <h2 class="text-base font-semibold text-gray-900 mb-4 pb-3 border-b border-gray-200">报名信息（原始表单数据）</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">参赛者姓名</p>
+                            <p class="text-sm font-medium text-gray-900">张三</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">性别</p>
+                            <p class="text-sm font-medium text-gray-900">男</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">出生日期</p>
+                            <p class="text-sm font-medium text-gray-900">2015-06-15</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">证件类型</p>
+                            <p class="text-sm font-medium text-gray-900">身份证</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">证件号码</p>
+                            <p class="text-sm font-medium text-gray-900">3101***********1234</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">监护人姓名</p>
+                            <p class="text-sm font-medium text-gray-900">张父</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">监护人手机</p>
+                            <p class="text-sm font-medium text-gray-900">138****0001</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">学校名称</p>
+                            <p class="text-sm font-medium text-gray-900">上海市某小学</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">年级</p>
+                            <p class="text-sm font-medium text-gray-900">三年级</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">紧急联系人</p>
+                            <p class="text-sm font-medium text-gray-900">张母</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">紧急电话</p>
+                            <p class="text-sm font-medium text-gray-900">139****0002</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">过敏史</p>
+                            <p class="text-sm font-medium text-gray-900">无</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">饮食禁忌</p>
+                            <p class="text-sm font-medium text-gray-900">无</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">参赛经验</p>
+                            <p class="text-sm font-medium text-gray-900"><i class="fas fa-check-square text-primary mr-1"></i>有经验</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-sm text-gray-500 mb-1">获奖经历</p>
+                            <p class="text-sm font-medium text-gray-900">2023年校级编程大赛一等奖</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-base font-semibold text-gray-900 mb-4 pb-3 border-b border-gray-200">支付流水</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">流水号</p>
+                            <div class="flex items-center">
+                                <p class="text-sm font-mono text-gray-900">2024010822001407</p>
+                                <button onclick="copyText('2024010822001407')" class="ml-2 text-gray-400 hover:text-primary">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">支付金额</p>
+                            <p class="text-lg font-semibold text-primary">¥150.00</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">支付状态</p>
+                            <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">支付成功</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">支付时间</p>
+                            <p class="text-sm font-medium text-gray-900">2024-01-08 14:32:10</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">支付渠道</p>
+                            <p class="text-sm font-medium text-gray-900"><i class="fab fa-weixin text-green-500 mr-1"></i>微信支付</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">交易单号</p>
+                            <div class="flex items-center">
+                                <p class="text-sm font-mono text-gray-900">4200000000</p>
+                                <button onclick="copyText('4200000000')" class="ml-2 text-gray-400 hover:text-primary">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-sm text-gray-500 mb-1">备注</p>
+                            <p class="text-sm font-medium text-gray-500">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-900 text-white px-4 py-2 rounded-lg shadow-lg hidden items-center">
+        <i class="fas fa-check-circle text-green-400 mr-2"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script>
+        // Copy order number
+        function copyOrderNo() {
+            copyText('ORD2024010801');
+        }
+
+        // Copy text to clipboard
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('已复制到剪贴板');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('已复制到剪贴板');
+            });
+        }
+
+        // Export order
+        function exportOrder() {
+            showToast('订单详情导出成功');
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>个人中心 - C端用户中心与证书</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        'primary-hover': '#2E9B66',
+                        'page-bg': '#F5F5F5',
+                        'card-bg': '#FFFFFF',
+                        'title': '#323233',
+                        'body': '#646466',
+                        'auxiliary': '#969699',
+                        'placeholder': '#C8C8CC',
+                        'border': '#E9E9E9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+            background-color: #F5F5F5;
+            padding-bottom: 70px;
+        }
+        .tab-active {
+            color: #39BC7A;
+            border-bottom: 2px solid #39BC7A;
+        }
+        .menu-item:active {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏占位 -->
+    <div class="h-8 bg-white"></div>
+
+    <!-- 顶部导航栏 -->
+    <div class="bg-white sticky top-0 z-40">
+        <div class="flex items-center justify-between h-12 px-4">
+            <div class="w-8"></div>
+            <h1 class="text-base font-semibold text-gray-900">个人中心</h1>
+            <div class="w-8"></div>
+        </div>
+    </div>
+
+    <!-- 头部信息区 -->
+    <div class="mx-3 mt-3 bg-white rounded-xl p-6 shadow-sm">
+        <div class="flex flex-col items-center">
+            <!-- 头像 -->
+            <div class="w-20 h-20 rounded-full overflow-hidden bg-gray-100 mb-3">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=User001" alt="头像" class="w-full h-full object-cover">
+            </div>
+            <!-- 昵称 -->
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">张明远</h2>
+            <!-- 脱敏手机号 -->
+            <p class="text-sm text-gray-500 mb-4">138****8888</p>
+            <!-- 退出登录按钮 -->
+            <button onclick="showLogoutConfirm()" class="px-4 py-2 text-sm text-gray-500 border border-gray-300 rounded-lg hover:bg-gray-50">
+                退出登录
+            </button>
+        </div>
+    </div>
+
+    <!-- 功能入口区 -->
+    <div class="mx-3 mt-3">
+        <!-- 我的报名 -->
+        <div onclick="location.href='my-registration.html'" class="menu-item flex items-center justify-between bg-white rounded-xl p-4 shadow-sm mb-2">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center mr-3">
+                    <i class="fas fa-clipboard-list text-purple-500"></i>
+                </div>
+                <span class="text-gray-900">我的报名</span>
+            </div>
+            <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+        </div>
+
+        <!-- 我的证书 -->
+        <div onclick="location.href='my-certificates.html'" class="menu-item flex items-center justify-between bg-white rounded-xl p-4 shadow-sm mb-2">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center mr-3">
+                    <i class="fas fa-certificate text-yellow-500"></i>
+                </div>
+                <span class="text-gray-900">我的证书</span>
+            </div>
+            <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+        </div>
+
+        <!-- 证书查询(公共服务) -->
+        <div onclick="location.href='certificate-query.html'" class="menu-item flex items-center justify-between bg-white rounded-xl p-4 shadow-sm mb-2">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center mr-3">
+                    <i class="fas fa-search text-indigo-500"></i>
+                </div>
+                <span class="text-gray-900">证书查询(公共服务)</span>
+            </div>
+            <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 h-14 flex items-center justify-around px-4 z-50">
+        <a href="../01_C_Core_View_Display_MOBILE/competition-list.html" class="flex flex-col items-center text-gray-400">
+            <i class="fas fa-trophy text-xl"></i>
+            <span class="text-xs mt-1">赛事</span>
+        </a>
+        <a href="../01_C_Core_View_Display_MOBILE/study-tour-list.html" class="flex flex-col items-center text-gray-400">
+            <i class="fas fa-map-marked-alt text-xl"></i>
+            <span class="text-xs mt-1">研学</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center text-emerald-500">
+            <i class="fas fa-user text-xl"></i>
+            <span class="text-xs mt-1">我的</span>
+        </a>
+    </div>
+
+    <!-- 退出确认弹窗 -->
+    <div id="logoutModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50" onclick="hideLogoutConfirm()"></div>
+        <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 animate-slide-up">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">退出登录</h3>
+            <p class="text-gray-500 mb-6">确定要退出登录吗？</p>
+            <div class="flex gap-3">
+                <button onclick="hideLogoutConfirm()" class="flex-1 py-3 text-gray-600 border border-gray-300 rounded-lg">取消</button>
+                <button onclick="confirmLogout()" class="flex-1 py-3 bg-red-500 text-white rounded-lg">确定退出</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        提示内容
+    </div>
+
+    <script>
+        // 显示退出确认弹窗
+        function showLogoutConfirm() {
+            document.getElementById('logoutModal').classList.remove('hidden');
+            console.log('显示退出确认弹窗');
+        }
+
+        // 隐藏退出确认弹窗
+        function hideLogoutConfirm() {
+            document.getElementById('logoutModal').classList.add('hidden');
+        }
+
+        // 确认退出登录
+        function confirmLogout() {
+            hideLogoutConfirm();
+            showToast('已退出登录');
+            console.log('执行退出登录操作');
+            setTimeout(() => {
+                location.href = 'login.html';
+            }, 1000);
+        }
+
+        // 显示 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        // 页面加载完成
+        console.log('个人中心页面加载完成');
+        console.log('用户信息: 张明远, 138****8888');
+    </script>
+</body>
+</html>
+    </script>

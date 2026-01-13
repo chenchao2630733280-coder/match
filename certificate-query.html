@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>证书查询 - C端用户中心与证书</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        'primary-hover': '#2E9B66',
+                        'page-bg': '#F5F5F5',
+                        'card-bg': '#FFFFFF',
+                        'title': '#323233',
+                        'body': '#646466',
+                        'auxiliary': '#969699',
+                        'placeholder': '#C8C8CC',
+                        'border': '#E9E9E9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+            background-color: #F5F5F5;
+        }
+        .input-field {
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #39BC7A;
+            box-shadow: 0 0 0 3px rgba(57, 188, 122, 0.1);
+        }
+        .input-field.error {
+            border-color: #EF4444;
+        }
+        .input-error-msg {
+            color: #EF4444;
+            font-size: 12px;
+            display: none;
+        }
+        .input-field.error + .input-error-msg {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏占位 -->
+    <div class="h-8 bg-white"></div>
+
+    <!-- 顶部导航栏 -->
+    <div class="bg-white sticky top-0 z-40">
+        <div class="flex items-center justify-between h-12 px-4">
+            <a href="profile.html" class="text-gray-600">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="text-base font-semibold text-gray-900">证书查询</h1>
+            <div class="w-8"></div>
+        </div>
+    </div>
+
+    <!-- 查询表单 -->
+    <div class="p-4">
+        <div class="bg-white rounded-xl p-5 shadow-sm">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">证书查询</h2>
+            
+            <p class="text-sm text-gray-500 mb-4">请输入查询条件（至少填写一项）：</p>
+            
+            <!-- 证书编号输入 -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">证书编号</label>
+                <input type="text" 
+                       id="certificateNo"
+                       class="input-field w-full px-3 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none"
+                       placeholder="示例：ZS202401150001">
+                <p class="input-error-msg mt-1">请输入正确的证书编号格式</p>
+            </div>
+
+            <!-- 分隔线 -->
+            <div class="flex items-center my-4">
+                <div class="flex-1 border-t border-gray-200"></div>
+                <span class="px-3 text-sm text-gray-400">或者</span>
+                <div class="flex-1 border-t border-gray-200"></div>
+            </div>
+
+            <!-- 身份证号输入 -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">身份证号</label>
+                <input type="text" 
+                       id="idCard"
+                       class="input-field w-full px-3 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none"
+                       placeholder="示例：110101199001011234">
+                <p class="input-error-msg mt-1">请输入正确的身份证号格式（18位）</p>
+            </div>
+
+            <!-- 查询按钮 -->
+            <button onclick="searchCertificate()" class="w-full py-3 bg-emerald-500 text-white rounded-lg text-base font-medium hover:bg-emerald-600 active:opacity-80 transition-opacity">
+                查询
+            </button>
+        </div>
+    </div>
+
+    <!-- 查询结果区 -->
+    <div id="resultArea" class="px-4 pb-4 hidden">
+        <!-- 未找到结果 -->
+        <div id="notFoundResult" class="hidden">
+            <div class="bg-white rounded-xl p-8 shadow-sm text-center">
+                <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-search text-2xl text-gray-400"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">未找到相关证书</h3>
+                <p class="text-sm text-gray-500">请检查输入的查询条件是否正确</p>
+                <button onclick="resetSearch()" class="mt-4 px-6 py-2 border border-gray-300 text-gray-600 rounded-lg text-sm">
+                    重新查询
+                </button>
+            </div>
+        </div>
+
+        <!-- 找到结果 -->
+        <div id="foundResult" class="hidden">
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                <!-- 证书图片 -->
+                <div class="relative">
+                    <img src="https://placehold.co/350x500/fef3c7/b45309?text=荣誉证书%0A%0A张明远%0A%0A在2024青少年编程大赛中%0A%0A获得一等奖%0A%0A证书编号：ZS202401150001" 
+                         alt="证书图片" 
+                         class="w-full h-auto">
+                </div>
+
+                <!-- 证书信息 -->
+                <div class="p-4">
+                    <div class="info-row">
+                        <span class="text-gray-500">获奖人</span>
+                        <span class="text-gray-900">张明远</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="text-gray-500">活动名称</span>
+                        <span class="text-gray-900">2024青少年编程大赛</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="text-gray-500">奖项</span>
+                        <span class="inline-block px-2 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded text-xs font-medium">一等奖</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="text-gray-500">证书编号</span>
+                        <span class="text-gray-900 font-mono text-sm">ZS202401150001</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="text-gray-500">颁发时间</span>
+                        <span class="text-gray-900">2024年1月15日</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作提示 -->
+            <div class="mt-4 p-4 bg-emerald-50 rounded-xl">
+                <p class="text-sm text-emerald-700 text-center">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    长按图片可保存至相册
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        提示内容
+    </div>
+
+    <script>
+        // 查询证书
+        function searchCertificate() {
+            const certificateNo = document.getElementById('certificateNo').value.trim();
+            const idCard = document.getElementById('idCard').value.trim();
+            
+            // 校验
+            let hasError = false;
+            
+            // 证书编号校验（如果填写）
+            const certNoInput = document.getElementById('certificateNo');
+            if (certificateNo && !/^ZS\d{12}$/.test(certificateNo)) {
+                certNoInput.classList.add('error');
+                hasError = true;
+            } else {
+                certNoInput.classList.remove('error');
+            }
+            
+            // 身份证号校验（如果填写）
+            const idCardInput = document.getElementById('idCard');
+            if (idCard && !/^\d{18}$/.test(idCard)) {
+                idCardInput.classList.add('error');
+                hasError = true;
+            } else {
+                idCardInput.classList.remove('error');
+            }
+            
+            // 业务校验：至少填写一个
+            if (!certificateNo && !idCard) {
+                showToast('请至少填写一项查询条件');
+                console.log('查询失败: 未填写任何查询条件');
+                return;
+            }
+            
+            if (hasError) {
+                showToast('请检查输入格式');
+                console.log('查询失败: 输入格式错误');
+                return;
+            }
+            
+            // 模拟查询
+            showToast('正在查询...');
+            console.log('执行查询:', { certificateNo, idCard });
+            
+            // 模拟查询结果
+            setTimeout(() => {
+                document.getElementById('resultArea').classList.remove('hidden');
+                
+                // 随机显示找到或未找到（演示用）
+                const isFound = Math.random() > 0.3;
+                
+                if (isFound) {
+                    document.getElementById('foundResult').classList.remove('hidden');
+                    document.getElementById('notFoundResult').classList.add('hidden');
+                    showToast('查询成功');
+                } else {
+                    document.getElementById('notFoundResult').classList.remove('hidden');
+                    document.getElementById('foundResult').classList.add('hidden');
+                }
+                
+                // 滚动到结果区域
+                document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+            }, 1000);
+        }
+
+        // 重置查询
+        function resetSearch() {
+            document.getElementById('certificateNo').value = '';
+            document.getElementById('idCard').value = '';
+            document.getElementById('certificateNo').classList.remove('error');
+            document.getElementById('idCard').classList.remove('error');
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('foundResult').classList.add('hidden');
+            document.getElementById('notFoundResult').classList.add('hidden');
+            showToast('已重置');
+        }
+
+        // 实时移除错误状态
+        document.getElementById('certificateNo').addEventListener('input', function() {
+            this.classList.remove('error');
+        });
+        document.getElementById('idCard').addEventListener('input', function() {
+            this.classList.remove('error');
+        });
+
+        // 显示 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        // 页面加载完成
+        console.log('证书公共查询页面加载完成');
+        console.log('页面类型: 免登录访问');
+    </script>
+</body>
+</html>

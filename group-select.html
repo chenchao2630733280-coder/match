@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>选择组别 - 报名流程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A', 'primary-hover': '#2E9B66', 'page-bg': '#F5F5F5',
+                        'card-bg': '#FFFFFF', 'border': '#E9E9E9', title: '#323233',
+                        body: '#646466', auxiliary: '#969699', placeholder: '#C8C8CC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'PingFang SC', 'Source Han Sans', 'Microsoft YaHei', sans-serif; }
+        .mobile-frame { max-width: 414px; margin: 0 auto; background: #F5F5F5; min-height: 100vh; position: relative; overflow-x: hidden; }
+        .nav-bar { height: 56px; background: #FFFFFF; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #E9E9E9; position: sticky; top: 0; z-index: 100; }
+        .btn-primary { background: #39BC7A; color: white; border-radius: 8px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; }
+        .btn-primary:disabled { background: #CBD5E1; cursor: not-allowed; }
+        .group-card { background: #FFFFFF; border: 2px solid #E9E9E9; border-radius: 12px; padding: 16px; margin-bottom: 12px; transition: all 0.2s; cursor: pointer; }
+        .group-card.selected { border-color: #39BC7A; background: rgba(57, 188, 122, 0.05); }
+        .group-card.disabled { opacity: 0.6; background: #F5F5F5; cursor: not-allowed; }
+        .stock-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .stock-badge.normal { background: rgba(57, 188, 122, 0.1); color: #39BC7A; }
+        .stock-badge.low { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+        .stock-badge.empty { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+        .tag-recommend { background: #EF4444; color: white; }
+        .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 414px; background: #FFFFFF; padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #E9E9E9; box-shadow: 0 -2px 8px rgba(0,0,0,0.05); }
+        .price-text { color: #EF4444; font-size: 20px; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-page-bg">
+    <div class="mobile-frame">
+        <div class="nav-bar">
+            <a href="index.html" class="flex items-center text-title"><i class="fas fa-arrow-left text-lg"></i></a>
+            <div class="flex-1 text-center"><span class="text-lg font-semibold">选择组别</span></div>
+            <div class="w-8"></div>
+        </div>
+        <div class="px-4 py-3"><p class="text-sm text-auxiliary">请选择要报名的组别</p></div>
+        <div class="pb-28">
+            <div class="group-card selected mx-4" onclick="selectGroup(this, 1)">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-primary text-lg"></i>
+                        <span class="font-medium text-title">A组-上午场 (09:00-12:00)</span>
+                    </div><span class="tag tag-recommend">推荐</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <div class="text-body"><span class="price-text">¥298</span><span class="text-auxiliary ml-2">剩余: 86人</span></div>
+                    <span class="stock-badge normal">充足</span>
+                </div>
+                <div class="mt-2 text-xs text-auxiliary"><i class="fas fa-info-circle mr-1"></i>包含: 基础挑战+专业指导+午餐</div>
+            </div>
+            <div class="group-card mx-4" onclick="selectGroup(this, 2)">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-2"><i class="far fa-circle text-gray-300 check-icon"></i>
+                        <span class="font-medium text-title">A组-下午场 (14:00-17:00)</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <div class="text-body"><span class="price-text">¥298</span><span class="text-auxiliary ml-2">剩余: 32人</span></div>
+                    <span class="stock-badge normal">充足</span>
+                </div>
+                <div class="mt-2 text-xs text-auxiliary"><i class="fas fa-info-circle mr-1"></i>包含: 基础挑战+专业指导+下午茶</div>
+            </div>
+            <div class="group-card mx-4" onclick="selectGroup(this, 3)">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-2"><i class="far fa-circle text-gray-300 check-icon"></i>
+                        <span class="font-medium text-title">B组-全天场 (09:00-17:00)</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <div class="text-body"><span class="price-text">¥498</span><span class="text-auxiliary ml-2">剩余: 8人</span></div>
+                    <span class="stock-badge low">紧张</span>
+                </div>
+                <div class="mt-2 text-xs text-auxiliary"><i class="fas fa-info-circle mr-1"></i>包含: 全部项目+午餐+下午茶+纪念品</div>
+            </div>
+            <div class="group-card disabled mx-4" onclick="showToast('该组别已满员')">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-2"><i class="fas fa-lock text-gray-400"></i>
+                        <span class="font-medium text-gray-400">C组-亲子场 (09:00-12:00)</span>
+                    </div><span class="stock-badge empty">已满</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <div class="text-gray-400"><span class="price-text">¥598</span><span class="text-auxiliary ml-2">剩余: 0人</span></div>
+                </div>
+                <div class="mt-2 text-xs text-gray-400"><i class="fas fa-info-circle mr-1"></i>包含: 亲子挑战+家长指导+亲子午餐</div>
+            </div>
+            <div class="group-card mx-4" onclick="selectGroup(this, 5)">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-2"><i class="far fa-circle text-gray-300 check-icon"></i>
+                        <span class="font-medium text-title">D组-精英赛 (08:30-17:30)</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <div class="text-body"><span class="price-text">¥698</span><span class="text-auxiliary ml-2">剩余: 156人</span></div>
+                    <span class="stock-badge normal">充足</span>
+                </div>
+                <div class="mt-2 text-xs text-auxiliary"><i class="fas fa-info-circle mr-1"></i>包含: 专业赛道+冠军导师+专属休息区+颁奖晚宴</div>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            <div class="flex items-center justify-between">
+                <div><span class="text-sm text-auxiliary">已选:</span>
+                    <span class="text-sm font-medium text-title ml-1" id="selectedGroupName">A组-上午场</span>
+                </div>
+                <button class="btn-primary px-8" id="nextBtn" onclick="goToNext()">下一步 <span class="ml-2" id="selectedPrice">¥298</span></button>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">提示信息</div>
+    <script>
+        const groups = [
+            { id: 1, name: 'A组-上午场 (09:00-12:00)', price: 298, stock: 86, status: 'normal', recommend: true, desc: '包含: 基础挑战+专业指导+午餐', isFree: false },
+            { id: 2, name: 'A组-下午场 (14:00-17:00)', price: 298, stock: 32, status: 'normal', recommend: false, desc: '包含: 基础挑战+专业指导+下午茶', isFree: false },
+            { id: 3, name: 'B组-全天场 (09:00-17:00)', price: 498, stock: 8, status: 'low', recommend: false, desc: '包含: 全部项目+午餐+下午茶+纪念品', isFree: false },
+            { id: 4, name: 'C组-亲子场 (09:00-12:00)', price: 598, stock: 0, status: 'empty', recommend: false, desc: '包含: 亲子挑战+家长指导+亲子午餐', isFree: false },
+            { id: 5, name: 'E组-免费体验场', price: 0, stock: 50, status: 'normal', recommend: false, desc: '包含: 基础体验', isFree: true }
+        ];
+        let selectedId = 1;
+        
+        function checkLogin() {
+            const phone = localStorage.getItem('userPhone');
+            if (!phone) {
+                console.log('用户未登录，跳转登录页');
+                window.location.href = 'login.html?returnUrl=group-select.html';
+                return false;
+            }
+            console.log('用户已登录:', phone);
+            return true;
+        }
+        
+        function selectGroup(element, id) {
+            if (id === 4) return;
+            selectedId = id;
+            const group = groups.find(g => g.id === id);
+            document.querySelectorAll('.group-card').forEach(card => {
+                card.classList.remove('selected');
+                const icon = card.querySelector('.check-icon');
+                if (icon) { icon.classList.remove('fa-check-circle', 'text-primary'); icon.classList.add('fa-circle', 'text-gray-300'); }
+            });
+            element.classList.add('selected');
+            const icon = element.querySelector('.check-icon');
+            if (icon) { icon.classList.remove('fa-circle', 'text-gray-300'); icon.classList.add('fa-check-circle', 'text-primary'); }
+            document.getElementById('selectedGroupName').textContent = group.name.split(' (')[0];
+            document.getElementById('selectedPrice').textContent = group.isFree ? '免费' : '¥' + group.price;
+            console.log('选择组别:', group);
+        }
+        
+        function goToNext() {
+            if (!selectedId) { showToast('请先选择组别'); return; }
+            const group = groups.find(g => g.id === selectedId);
+            if (group.stock <= 0) { showToast('该组别库存不足'); return; }
+            console.log('下一步: 跳转到填表页，组别ID:', selectedId, '是否免费:', group.isFree);
+            
+            // 免费活动直接跳转到结果页
+            if (group.isFree) {
+                showToast('免费活动，跳过支付');
+                setTimeout(() => { window.location.href = 'result.html?status=success&free=true'; }, 1000);
+                return;
+            }
+            
+            showToast('正在进入填表页...');
+            setTimeout(() => { window.location.href = 'dynamic-form.html'; }, 500);
+        }
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+        }
+        
+        // 页面加载时检查登录
+        window.onload = function() {
+            if (!checkLogin()) return;
+            console.log('组别选择页加载完成，初始选中:', groups.find(g => g.id === 1).name);
+        };
+    </script>
+</body>
+</html>
+            <!-- 组别卡片3 - 库存紧张 -->

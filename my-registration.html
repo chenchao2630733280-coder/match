@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的报名 - C端用户中心与证书</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        'primary-hover': '#2E9B66',
+                        'page-bg': '#F5F5F5',
+                        'card-bg': '#FFFFFF',
+                        'title': '#323233',
+                        'body': '#646466',
+                        'auxiliary': '#969699',
+                        'placeholder': '#C8C8CC',
+                        'border': '#E9E9E9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+            background-color: #F5F5F5;
+            padding-bottom: 70px;
+        }
+        .tab-item {
+            transition: all 0.2s ease;
+        }
+        .tab-item.active {
+            color: #39BC7A;
+            border-bottom: 2px solid #39BC7A;
+        }
+        .tab-item:active {
+            opacity: 0.7;
+        }
+        .status-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        .status-pending {
+            background-color: #FEF3C7;
+            color: #B45309;
+        }
+        .status-completed {
+            background-color: #DCFCE7;
+            color: #15803D;
+        }
+        .status-refunding {
+            background-color: #DBEAFE;
+            color: #1D4ED8;
+        }
+        .order-card:active {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏占位 -->
+    <div class="h-8 bg-white"></div>
+
+    <!-- 顶部导航栏 -->
+    <div class="bg-white sticky top-0 z-40">
+        <div class="flex items-center justify-between h-12 px-4">
+            <a href="profile.html" class="text-gray-600">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="text-base font-semibold text-gray-900">我的报名</h1>
+            <div class="w-8"></div>
+        </div>
+    </div>
+
+    <!-- 状态Tab栏 -->
+    <div class="bg-white border-b border-gray-100">
+        <div class="flex justify-around">
+            <div class="tab-item active py-3 text-sm font-medium" onclick="switchTab('all', this)">全部</div>
+            <div class="tab-item py-3 text-sm font-medium text-gray-500" onclick="switchTab('pending', this)">待支付</div>
+            <div class="tab-item py-3 text-sm font-medium text-gray-500" onclick="switchTab('completed', this)">已完成</div>
+            <div class="tab-item py-3 text-sm font-medium text-gray-500" onclick="switchTab('refunding', this)">退款中</div>
+        </div>
+    </div>
+
+    <!-- 订单列表 -->
+    <div class="px-3 py-3">
+        <!-- 待支付订单 -->
+        <div onclick="location.href='order-detail.html'" class="order-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <img src="https://placehold.co/400x160/e2e8f0/64748b?text=青少年编程大赛" alt="活动封面" class="w-full h-40 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold text-gray-900 mb-2">2024青少年编程大赛</h3>
+                <p class="text-sm text-gray-500 mb-1">报名时间：2024-01-15 14:30</p>
+                <p class="text-sm text-gray-500 mb-2">组别：Python初级组 <span class="text-emerald-500 font-medium">¥299.00</span></p>
+                <div class="flex items-center justify-between">
+                    <span class="status-tag status-pending">待支付</span>
+                    <button class="px-4 py-2 bg-emerald-500 text-white text-sm rounded-lg">去支付</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 已完成订单1 -->
+        <div onclick="location.href='order-detail.html'" class="order-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <img src="https://placehold.co/400x160/dcfce7/15803d?text=北京研学营" alt="活动封面" class="w-full h-40 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold text-gray-900 mb-2">2024寒假北京研学营</h3>
+                <p class="text-sm text-gray-500 mb-1">报名时间：2024-01-10 09:20</p>
+                <p class="text-sm text-gray-500 mb-2">组别：7-12岁A组 <span class="text-emerald-500 font-medium">¥5980.00</span></p>
+                <div class="flex items-center justify-between">
+                    <span class="status-tag status-completed">已完成</span>
+                    <button class="px-4 py-2 border border-gray-300 text-gray-600 text-sm rounded-lg">查看详情</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 已完成订单2 -->
+        <div onclick="location.href='order-detail.html'" class="order-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <img src="https://placehold.co/400x160/fef3c7/b45309?text=数学竞赛" alt="活动封面" class="w-full h-40 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold text-gray-900 mb-2">2024春季数学竞赛</h3>
+                <p class="text-sm text-gray-500 mb-1">报名时间：2024-01-08 16:45</p>
+                <p class="text-sm text-gray-500 mb-2">组别：初中组 <span class="text-emerald-500 font-medium">¥150.00</span></p>
+                <div class="flex items-center justify-between">
+                    <span class="status-tag status-completed">已完成</span>
+                    <button class="px-4 py-2 border border-gray-300 text-gray-600 text-sm rounded-lg">查看详情</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 退款中订单 -->
+        <div onclick="location.href='order-detail.html'" class="order-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <img src="https://placehold.co/400x160/dbeafe/1d4ed8?text=英语演讲" alt="活动封面" class="w-full h-40 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold text-gray-900 mb-2">2024校园英语演讲比赛</h3>
+                <p class="text-sm text-gray-500 mb-1">报名时间：2024-01-05 11:20</p>
+                <p class="text-sm text-gray-500 mb-2">组别：高中组 <span class="text-emerald-500 font-medium">¥80.00</span></p>
+                <div class="flex items-center justify-between">
+                    <span class="status-tag status-refunding">退款中</span>
+                    <button class="px-4 py-2 border border-gray-300 text-gray-600 text-sm rounded-lg">查看详情</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 已完成订单3 -->
+        <div onclick="location.href='order-detail.html'" class="order-card bg-white rounded-xl overflow-hidden shadow-sm mb-3">
+            <img src="https://placehold.co/400x160/fce7f3/be185d?text=绘画大赛" alt="活动封面" class="w-full h-40 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold text-gray-900 mb-2">2024少儿绘画大赛</h3>
+                <p class="text-sm text-gray-500 mb-1">报名时间：2024-01-03 14:10</p>
+                <p class="text-sm text-gray-500 mb-2">组别：小学组 <span class="text-emerald-500 font-medium">¥120.00</span></p>
+                <div class="flex items-center justify-between">
+                    <span class="status-tag status-completed">已完成</span>
+                    <button class="px-4 py-2 border border-gray-300 text-gray-600 text-sm rounded-lg">查看详情</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分页组件 -->
+    <div class="px-3 py-4 flex items-center justify-center text-sm text-gray-500">
+        <span>共 23 条</span>
+        <span class="mx-2">|</span>
+        <span>第 1 / 5 页</span>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 h-14 flex items-center justify-around px-4 z-50">
+        <a href="../01_C_Core_View_Display_MOBILE/competition-list.html" class="flex flex-col items-center text-gray-400">
+            <i class="fas fa-trophy text-xl"></i>
+            <span class="text-xs mt-1">赛事</span>
+        </a>
+        <a href="../01_C_Core_View_Display_MOBILE/study-tour-list.html" class="flex flex-col items-center text-gray-400">
+            <i class="fas fa-map-marked-alt text-xl"></i>
+            <span class="text-xs mt-1">研学</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center text-emerald-500">
+            <i class="fas fa-user text-xl"></i>
+            <span class="text-xs mt-1">我的</span>
+        </a>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        提示内容
+    </div>
+
+    <script>
+        let currentTab = 'all';
+
+        // 切换Tab
+        function switchTab(tab, element) {
+            currentTab = tab;
+            
+            // 更新Tab样式
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active', 'text-emerald-500');
+                item.classList.add('text-gray-500');
+            });
+            element.classList.add('active');
+            element.classList.remove('text-gray-500');
+
+            // 模拟加载数据
+            console.log('切换Tab，筛选条件:', tab);
+            showToast('正在加载...');
+        }
+
+        // 显示 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 1500);
+        }
+
+        // 页面加载完成
+        console.log('我的报名页面加载完成');
+        console.log('当前筛选状态: 全部');
+    </script>
+</body>
+</html>
+    </script>

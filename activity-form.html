@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活动发布 - 活动中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        primaryHover: '#2E9B66',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-screen">
+            <div class="h-16 flex items-center px-6 border-b border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cloud text-white text-sm"></i>
+                    </div>
+                    <span class="font-semibold text-gray-900">云中苏大管理平台</span>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4">
+                <div class="px-4 mb-2">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">活动中心</span>
+                </div>
+                <a href="activity-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-calendar-alt w-5 text-center"></i>
+                    <span>活动管理</span>
+                </a>
+                <a href="activity-form.html" class="flex items-center gap-3 px-6 py-3 bg-primary-light text-primary border-r-4 border-primary transition-colors">
+                    <i class="fas fa-plus-circle w-5 text-center"></i>
+                    <span>活动发布</span>
+                </a>
+                <a href="group-management.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-cubes w-5 text-center"></i>
+                    <span>组别管理</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">表单引擎</span>
+                </div>
+                <a href="../04_B_Form_Engine_WEB/template-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-list-alt w-5 text-center"></i>
+                    <span>模板管理</span>
+                </a>
+                <a href="../04_B_Form_Engine_WEB/form-editor.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-edit w-5 text-center"></i>
+                    <span>表单设计</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">订单财务</span>
+                </div>
+                <a href="../06_B_Order_Finance_Center_WEB/order-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-file-invoice-dollar w-5 text-center"></i>
+                    <span>报名订单</span>
+                </a>
+                <a href="../06_B_Order_Finance_Center_WEB/order-detail.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-shopping-cart w-5 text-center"></i>
+                    <span>订单详情</span>
+                </a>
+                <a href="../06_B_Order_Finance_Center_WEB/refund-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-undo w-5 text-center"></i>
+                    <span>退款审核</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">赛事考务</span>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/award-config.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-trophy w-5 text-center"></i>
+                    <span>奖项配置</span>
+                </a>
+                <a href="../07_B_Exam_System_Settings_WEB/score-management.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-chart-line w-5 text-center"></i>
+                    <span>成绩管理</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">用户管理</span>
+                </div>
+                <a href="../06_B_Order_Finance_Center_WEB/user-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-users w-5 text-center"></i>
+                    <span>用户列表</span>
+                </a>
+                <div class="px-4 mb-2 mt-4">
+                    <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">系统</span>
+                </div>
+                <a href="../07_B_Exam_System_Settings_WEB/role-permission.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                    <i class="fas fa-users-cog w-5 text-center"></i>
+                    <span>账号权限</span>
+                </a>
+            </nav>
+            <div class="border-t border-gray-200 p-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-10 h-10 rounded-full bg-gray-100">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate">管理员</p>
+                        <p class="text-xs text-gray-500 truncate">admin@yunzhongsuda.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-64 flex-1">
+            <!-- Header -->
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 fixed left-64 right-0 top-0 z-10">
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                    <a href="activity-list.html" class="hover:text-gray-700">活动中心</a>
+                    <i class="fas fa-chevron-right text-xs"></i>
+                    <span class="text-gray-900 font-medium">活动发布</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-8 h-8 rounded-full bg-gray-100">
+                        <span class="text-sm text-gray-600">运营管理员</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="pt-20 px-6 pb-6">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Page Title -->
+                    <div class="mb-6">
+                        <h1 class="text-xl font-semibold text-gray-900">活动发布</h1>
+                        <p class="text-sm text-gray-500 mt-1">创建新的活动信息，配置报名表单</p>
+                    </div>
+
+                    <!-- Form Card -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <!-- Basic Info Section -->
+                        <div class="px-6 py-4 border-b border-gray-200">
+                            <h2 class="text-base font-semibold text-gray-900 flex items-center gap-2">
+                                <i class="fas fa-info-circle text-primary"></i>
+                                基本信息
+                            </h2>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">活动名称 <span class="text-red-500">*</span></label>
+                                <input type="text" id="activityName" placeholder="最长100字符，支持中英文、数字、常用符号" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <p class="text-xs text-gray-500 mt-1">最长100字符，支持中英文、数字、常用符号</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">活动类型 <span class="text-red-500">*</span></label>
+                                <div class="flex gap-6">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="activityType" value="competition" checked class="mr-2 text-primary focus:ring-primary" onchange="updateTypeLabel()">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-trophy text-blue-500"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-gray-900">赛事</div>
+                                                <div class="text-xs text-gray-500">体育竞技类活动</div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="activityType" value="study_tour" class="mr-2 text-primary focus:ring-primary" onchange="updateTypeLabel()">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-graduation-cap text-purple-500"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-gray-900">研学</div>
+                                                <div class="text-xs text-gray-500">教育研学类活动</div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                    <div class="flex items-start gap-2">
+                                        <i class="fas fa-exclamation-triangle text-yellow-500 mt-0.5"></i>
+                                        <div class="text-sm text-yellow-700">
+                                            <p class="font-medium">活动上线后类型不可修改，请谨慎选择</p>
+                                            <p class="text-xs mt-1">类型决定活动在C端展示在"赛事"还是"研学"Tab下</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">封面图片 <span class="text-red-500">*</span></label>
+                                <div id="coverUploadArea" class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-primary hover:bg-green-50 transition-all cursor-pointer" onclick="uploadCover()">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-3">
+                                            <i class="fas fa-cloud-upload-alt text-2xl text-gray-400"></i>
+                                        </div>
+                                        <p class="text-gray-600 font-medium mb-1">点击或拖拽上传封面图片</p>
+                                        <p class="text-sm text-gray-400">建议尺寸：800x450px，支持 jpg/png 格式，最大5MB</p>
+                                    </div>
+                                </div>
+                                <div id="coverPreview" class="hidden mt-4">
+                                    <div class="flex items-center gap-4">
+                                        <img id="coverImage" src="https://placehold.co/320x180/e2e8f0/64748d?text=封面预览" class="w-80 h-45 rounded-xl object-cover shadow-sm">
+                                        <div class="flex flex-col gap-2">
+                                            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 text-sm">
+                                                <i class="fas fa-redo-alt mr-1"></i>更换图片
+                                            </button>
+                                            <button onclick="removeCover()" class="px-3 py-2 border border-red-300 rounded-lg text-red-600 hover:bg-red-50 text-sm">
+                                                <i class="fas fa-trash mr-1"></i>删除
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">活动地点</label>
+                                <input type="text" id="activityLocation" placeholder="请输入活动举办的详细地址" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">报名开始时间</label>
+                                    <input type="datetime-local" id="regStartTime" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">报名结束时间</label>
+                                    <input type="datetime-local" id="regEndTime" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">活动描述</label>
+                                <textarea id="activityDesc" rows="4" placeholder="简要描述活动的目的、内容、亮点等，不超过500字" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"></textarea>
+                                <div class="flex justify-end mt-1">
+                                    <span class="text-xs text-gray-400"><span id="descCount">0</span>/500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Config Section -->
+                        <div class="px-6 py-4 border-t border-b border-gray-200 bg-gray-50">
+                            <h2 class="text-base font-semibold text-gray-900 flex items-center gap-2">
+                                <i class="fas fa-wand-magic-sparkles text-primary"></i>
+                                表单配置
+                            </h2>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">绑定表单 <span class="text-red-500">*</span></label>
+                                <select id="formTemplate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                    <option value="">请选择已发布的报名表单模板</option>
+                                    <option value="1">青少年赛事报名表 v1.2</option>
+                                    <option value="2">研学活动报名表 v1.0</option>
+                                    <option value="3">通用报名表 v2.0</option>
+                                    <option value="4">企业团建报名表 v1.1</option>
+                                </select>
+                                <p class="text-xs text-gray-500 mt-1">报名时用户将填写此表单收集相关信息</p>
+                            </div>
+
+                            <!-- Selected Form Info -->
+                            <div id="selectedFormInfo" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-file-alt text-blue-500"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-gray-900">青少年赛事报名表 v1.2</div>
+                                            <div class="text-sm text-gray-500">包含：姓名、手机号、身份证、学校、年级等字段</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-100 rounded-lg">
+                                            <i class="fas fa-eye mr-1"></i>预览
+                                        </button>
+                                        <button class="px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-100 rounded-lg">
+                                            <i class="fas fa-external-link-alt mr-1"></i>查看模板
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-between items-center rounded-b-xl">
+                            <a href="activity-list.html" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+                                <i class="fas fa-arrow-left mr-2"></i>返回列表
+                            </a>
+                            <div class="flex gap-3">
+                                <button onclick="saveDraft()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-save mr-2"></i>保存草稿
+                                </button>
+                                <button onclick="publishActivity()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover transition-colors">
+                                    <i class="fas fa-paper-plane mr-2"></i>发布活动
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tips Card -->
+                    <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-lightbulb text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-700 mb-1">发布前检查清单</h4>
+                                <ul class="text-sm text-blue-600 space-y-1">
+                                    <li>• 确认活动名称和类型填写正确</li>
+                                    <li>• 上传清晰的封面图片</li>
+                                    <li>• 设置合理的报名时间</li>
+                                    <li>• 绑定正确的报名表单模板</li>
+                                    <li>• 发布后可在"活动管理"中进行上下线操作和组别配置</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Publish Success Modal -->
+    <div id="publishModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md mx-4">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">活动发布成功！</h3>
+                <p class="text-gray-500 mb-6">活动已创建成功，您现在可以进行组别配置和库存设置。</p>
+                <div class="flex gap-3 justify-center">
+                    <a href="activity-list.html" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">
+                        返回列表
+                    </a>
+                    <a href="group-management.html?activityId=1" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover">
+                        去配置组别
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed bottom-6 right-6 bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg hidden items-center gap-3 z-50">
+        <i class="fas fa-check-circle text-lg"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Description character count
+            const descInput = document.getElementById('activityDesc');
+            const descCount = document.getElementById('descCount');
+            descInput.addEventListener('input', function() {
+                descCount.textContent = this.value.length;
+                if (this.value.length > 500) {
+                    descCount.classList.add('text-red-500');
+                } else {
+                    descCount.classList.remove('text-red-500');
+                }
+            });
+
+            // Form template change
+            const formTemplate = document.getElementById('formTemplate');
+            const selectedFormInfo = document.getElementById('selectedFormInfo');
+            formTemplate.addEventListener('change', function() {
+                if (this.value) {
+                    selectedFormInfo.classList.remove('hidden');
+                } else {
+                    selectedFormInfo.classList.add('hidden');
+                }
+            });
+        });
+
+        // Cover upload
+        function uploadCover() {
+            const coverUploadArea = document.getElementById('coverUploadArea');
+            const coverPreview = document.getElementById('coverPreview');
+            
+            // Simulate upload
+            coverUploadArea.classList.add('hidden');
+            coverPreview.classList.remove('hidden');
+            
+            showToast('封面图片已上传');
+        }
+
+        function removeCover() {
+            const coverUploadArea = document.getElementById('coverUploadArea');
+            const coverPreview = document.getElementById('coverPreview');
+            
+            coverUploadArea.classList.remove('hidden');
+            coverPreview.classList.add('hidden');
+        }
+
+        // Show toast message
+        function showToast(message) {
+            const toast = document.getElementById('successToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Save draft
+        function saveDraft() {
+            const name = document.getElementById('activityName').value;
+            if (!name) {
+                alert('请至少填写活动名称');
+                return;
+            }
+            
+            showToast('草稿已保存');
+        }
+
+        // Publish activity
+        function publishActivity() {
+            const name = document.getElementById('activityName').value;
+            const type = document.querySelector('input[name="activityType"]:checked').value;
+            const form = document.getElementById('formTemplate').value;
+            
+            // Validation
+            if (!name) {
+                alert('请填写活动名称');
+                return;
+            }
+            if (!form) {
+                alert('请选择绑定的报名表单');
+                return;
+            }
+            
+            // Show success modal
+            openModal('publishModal');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.getElementById(modalId).classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+        }
+
+        function updateTypeLabel() {
+            // Type label update if needed
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('publishModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('publishModal');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background: #f5f5f5;
+        }
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .sidebar-header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .module-list {
+            padding: 10px 0;
+        }
+        .module-item {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .module-title {
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8892b0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .module-title:hover {
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+        }
+        .module-title::after {
+            content: '▼';
+            font-size: 10px;
+            transition: transform 0.3s;
+        }
+        .module-item.collapsed .module-title::after {
+            transform: rotate(-90deg);
+        }
+        .module-item.collapsed .page-list {
+            display: none;
+        }
+        .page-list {
+            background: rgba(0,0,0,0.2);
+        }
+        .page-item {
+            padding: 10px 20px 10px 35px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #ccd6f6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .page-item:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+        }
+        .page-item.active {
+            background: rgba(64, 169, 255, 0.2);
+            color: #40a9ff;
+            border-left: 3px solid #40a9ff;
+        }
+        .page-item::before {
+            content: '📄';
+            font-size: 12px;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header {
+            background: #fff;
+            padding: 15px 25px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h2 {
+            font-size: 16px;
+            color: #333;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .refresh-btn {
+            padding: 6px 15px;
+            background: #1890ff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .refresh-btn:hover {
+            background: #40a9ff;
+        }
+        .new-tab-btn {
+            padding: 6px 15px;
+            background: #52c41a;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .new-tab-btn:hover {
+            background: #73d13d;
+        }
+        .iframe-container {
+            flex: 1;
+            background: #f0f0f0;
+            padding: 20px;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .iframe-wrapper {
+            background: #fff;
+            height: calc(100vh - 80px);
+            transition: all 0.3s ease;
+        }
+        .iframe-wrapper.mobile-view {
+            width: 375px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .iframe-wrapper.web-view {
+            width: 100%;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+        .mobile-badge {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: #52c41a;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>📋 系统导航</h1>
+        </div>
+        <div class="module-list">
+            <!-- 01 核心视图展示 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">01 核心视图展示</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('01_C_Core_View_Display_MOBILE/activity-detail.html', this)">活动详情页</div>
+                    <div class="page-item" onclick="navigate('01_C_Core_View_Display_MOBILE/competition-list.html', this)">竞赛列表页</div>
+                    <div class="page-item" onclick="navigate('01_C_Core_View_Display_MOBILE/study-tour-list.html', this)">研学列表页</div>
+                </div>
+            </div>
+            <!-- 02 报名支付 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">02 报名支付</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('02_C_Registration_Payment_MOBILE/dynamic-form.html', this)">动态表单页</div>
+                    <div class="page-item" onclick="navigate('02_C_Registration_Payment_MOBILE/group-select.html', this)">分组选择页</div>
+                    <div class="page-item" onclick="navigate('02_C_Registration_Payment_MOBILE/login.html', this)">登录页</div>
+                    <div class="page-item" onclick="navigate('02_C_Registration_Payment_MOBILE/result.html', this)">结果页</div>
+                </div>
+            </div>
+            <!-- 03 用户中心证书 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">03 用户中心证书</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('03_C_UserCenter_Certificate_MOBILE/certificate-detail.html', this)">证书详情页</div>
+                    <div class="page-item" onclick="navigate('03_C_UserCenter_Certificate_MOBILE/certificate-query.html', this)">证书查询页</div>
+                    <div class="page-item" onclick="navigate('03_C_UserCenter_Certificate_MOBILE/my-certificates.html', this)">我的证书</div>
+                    <div class="page-item" onclick="navigate('03_C_UserCenter_Certificate_MOBILE/my-registration.html', this)">我的报名</div>
+                    <div class="page-item" onclick="navigate('03_C_UserCenter_Certificate_MOBILE/order-detail.html', this)">订单详情</div>
+                    <div class="page-item" onclick="navigate('03_C_UserCenter_Certificate_MOBILE/profile.html', this)">个人中心</div>
+                </div>
+            </div>
+            <!-- 04 表单引擎 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">04 表单引擎</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('04_B_Form_Engine_WEB/form-editor.html', this)">表单编辑器</div>
+                    <div class="page-item" onclick="navigate('04_B_Form_Engine_WEB/template-list.html', this)">模板列表</div>
+                </div>
+            </div>
+            <!-- 05 活动库存管理 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">05 活动库存管理</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('05_B_Activity_Inventory_Management_WEB/activity-form.html', this)">活动表单</div>
+                    <div class="page-item" onclick="navigate('05_B_Activity_Inventory_Management_WEB/activity-list.html', this)">活动列表</div>
+                    <div class="page-item" onclick="navigate('05_B_Activity_Inventory_Management_WEB/group-management.html', this)">分组管理</div>
+                </div>
+            </div>
+            <!-- 06 订单财务中心 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">06 订单财务中心</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('06_B_Order_Finance_Center_WEB/order-detail.html', this)">订单详情</div>
+                    <div class="page-item" onclick="navigate('06_B_Order_Finance_Center_WEB/order-list.html', this)">订单列表</div>
+                    <div class="page-item" onclick="navigate('06_B_Order_Finance_Center_WEB/refund-list.html', this)">退款列表</div>
+                    <div class="page-item" onclick="navigate('06_B_Order_Finance_Center_WEB/user-list.html', this)">用户列表</div>
+                </div>
+            </div>
+            <!-- 07 考试系统设置 -->
+            <div class="module-item">
+                <div class="module-title" onclick="toggleModule(this)">07 考试系统设置</div>
+                <div class="page-list">
+                    <div class="page-item" onclick="navigate('07_B_Exam_System_Settings_WEB/award-config.html', this)">奖项配置</div>
+                    <div class="page-item" onclick="navigate('07_B_Exam_System_Settings_WEB/role-permission.html', this)">角色权限</div>
+                    <div class="page-item" onclick="navigate('07_B_Exam_System_Settings_WEB/score-management.html', this)">成绩管理</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="header">
+            <h2 id="currentPage">请选择页面</h2>
+            <div class="header-actions">
+                <button class="new-tab-btn" onclick="openInNewTab()">新窗口打开</button>
+                <button class="refresh-btn" onclick="refresh()">刷新</button>
+            </div>
+        </div>
+        <div class="iframe-container">
+            <div id="iframeWrapper" class="iframe-wrapper">
+                <iframe id="contentFrame" src="about:blank"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPath = '';
+        
+        function toggleModule(element) {
+            element.parentElement.classList.toggle('collapsed');
+        }
+        
+        function isMobilePage(path) {
+            return path.includes('_MOBILE');
+        }
+        
+        function navigate(path, element) {
+            currentPath = path;
+            
+            // 更新高亮
+            document.querySelectorAll('.page-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // 更新标题
+            document.getElementById('currentPage').textContent = element.textContent;
+            
+            // 判断视图模式
+            const wrapper = document.getElementById('iframeWrapper');
+            if (isMobilePage(path)) {
+                wrapper.className = 'iframe-wrapper mobile-view';
+            } else {
+                wrapper.className = 'iframe-wrapper web-view';
+            }
+            
+            // 加载页面
+            const frame = document.getElementById('contentFrame');
+            frame.src = path;
+        }
+        
+        function refresh() {
+            if (currentPath) {
+                document.getElementById('contentFrame').src = currentPath;
+            }
+        }
+        
+        function openInNewTab() {
+            if (currentPath) {
+                window.open(currentPath, '_blank');
+            } else {
+                alert('请先选择一个页面');
+            }
+        }
+        
+        // 默认展开第一个模块
+        document.querySelector('.module-item').classList.remove('collapsed');
+    </script>
+</body>
+</html>

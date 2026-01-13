@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>报名结果 - 报名流程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A', 'primary-hover': '#2E9B66',
+                        'page-bg': '#F5F5F5', 'border': '#E9E9E9',
+                        title: '#323233', body: '#646466', auxiliary: '#969699',
+                        danger: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'PingFang SC', 'Source Han Sans', 'Microsoft YaHei', sans-serif; }
+        .mobile-frame { max-width: 414px; margin: 0 auto; background: #F5F5F5; min-height: 100vh; position: relative; }
+        .nav-bar { height: 56px; background: #FFFFFF; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #E9E9E9; position: sticky; top: 0; z-index: 100; }
+        .result-icon { width: 90px; height: 90px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 32px auto 16px; font-size: 48px; }
+        .result-icon.success { background: rgba(57, 188, 122, 0.1); color: #39BC7A; }
+        .result-icon.fail { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+        .result-icon.free { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+        .result-title { font-size: 22px; font-weight: 600; text-align: center; color: #323233; }
+        .result-subtitle { font-size: 14px; text-align: center; color: #969699; margin-top: 8px; }
+        .order-card { background: #FFFFFF; margin: 24px 16px; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .order-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F0F0F0; }
+        .order-row:last-child { border-bottom: none; }
+        .order-label { color: #969699; font-size: 14px; }
+        .order-value { color: #323233; font-size: 14px; text-align: right; }
+        .btn-primary { background: #39BC7A; color: white; border-radius: 8px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; }
+        .btn-secondary { background: #FFFFFF; color: #646466; border: 1px solid #E9E9E9; border-radius: 8px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .btn-danger { background: #EF4444; color: white; border-radius: 8px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; }
+        .button-group { display: flex; gap: 12px; padding: 0 16px 24px; }
+        .notice-box { background: #F9FAFB; border-radius: 8px; padding: 16px; margin: 0 16px 24px; }
+        .notice-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 12px; }
+        .notice-icon.success { background: rgba(57, 188, 122, 0.1); color: #39BC7A; }
+        .notice-icon.free { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+        .free-badge { display: inline-flex; align-items: center; padding: 4px 12px; background: #3B82F6; color: white; border-radius: 20px; font-size: 12px; font-weight: 500; margin-top: 8px; }
+    </style>
+</head>
+<body class="bg-page-bg">
+    <div class="mobile-frame" id="resultPage"></div>
+    <div id="toast" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">提示信息</div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status') || 'success';
+        const isFree = urlParams.get('free') === 'true';
+        const orderData = {
+            orderNo: '202401090001',
+            activityName: 'XX挑战赛',
+            groupName: 'A组-上午场',
+            userName: '张三',
+            amount: '¥298.00',
+            payTime: '2024-01-09 10:30:25',
+            freeAmount: '免费',
+            failReason: '支付超时，库存已释放'
+        };
+        function renderResult() {
+            const page = document.getElementById('resultPage');
+            if (status === 'success') {
+                if (isFree) {
+                    page.innerHTML = `
+                        <div class="nav-bar">
+                            <a href="group-select.html" class="flex items-center text-title"><i class="fas fa-arrow-left text-lg"></i></a>
+                            <div class="flex-1 text-center"><span class="text-lg font-semibold">报名结果</span></div>
+                            <div class="w-8"></div>
+                        </div>
+                        <div class="result-icon free"><i class="fas fa-gift"></i></div>
+                        <div class="result-title">报名成功！</div>
+                        <div class="free-badge"><i class="fas fa-star mr-1"></i>免费活动</div>
+                        <div class="result-subtitle">无需支付，报名已完成</div>
+                        <div class="order-card">
+                            <div class="order-row"><span class="order-label">订单号</span><span class="order-value font-mono">${orderData.orderNo}</span></div>
+                            <div class="order-row"><span class="order-label">活动名称</span><span class="order-value">${orderData.activityName}</span></div>
+                            <div class="order-row"><span class="order-label">组别</span><span class="order-value">${orderData.groupName}</span></div>
+                            <div class="order-row"><span class="order-label">报名人</span><span class="order-value">${orderData.userName}</span></div>
+                            <div class="order-row"><span class="order-label">报名费用</span><span class="order-value text-primary font-medium">${orderData.freeAmount}</span></div>
+                        </div>
+                        <div class="notice-box flex items-center">
+                            <div class="notice-icon free"><i class="fas fa-bell"></i></div>
+                            <div class="text-sm text-body">免费活动报名成功，请留意短信通知</div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn-secondary flex-1" onclick="viewOrder()">查看订单</button>
+                            <button class="btn-primary flex-1" onclick="backToList()">返回列表</button>
+                        </div>
+                    `;
+                } else {
+                    page.innerHTML = `
+                        <div class="nav-bar">
+                            <a href="index.html" class="flex items-center text-title"><i class="fas fa-home text-lg"></i></a>
+                            <div class="flex-1 text-center"><span class="text-lg font-semibold">报名结果</span></div>
+                            <div class="w-8"></div>
+                        </div>
+                        <div class="result-icon success"><i class="fas fa-check"></i></div>
+                        <div class="result-title">报名成功！</div>
+                        <div class="result-subtitle">请留意短信通知</div>
+                        <div class="order-card">
+                            <div class="order-row"><span class="order-label">订单号</span><span class="order-value font-mono">${orderData.orderNo}</span></div>
+                            <div class="order-row"><span class="order-label">活动名称</span><span class="order-value">${orderData.activityName}</span></div>
+                            <div class="order-row"><span class="order-label">组别</span><span class="order-value">${orderData.groupName}</span></div>
+                            <div class="order-row"><span class="order-label">报名人</span><span class="order-value">${orderData.userName}</span></div>
+                            <div class="order-row"><span class="order-label">支付金额</span><span class="order-value text-primary font-medium">${orderData.amount}</span></div>
+                            <div class="order-row"><span class="order-label">支付时间</span><span class="order-value">${orderData.payTime}</span></div>
+                        </div>
+                        <div class="notice-box flex items-center">
+                            <div class="notice-icon success"><i class="fas fa-bell"></i></div>
+                            <div class="text-sm text-body">报名成功，请留意短信通知</div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn-secondary flex-1" onclick="viewOrder()">查看订单</button>
+                            <button class="btn-primary flex-1" onclick="backToList()">返回列表</button>
+                        </div>
+                    `;
+                }
+            } else if (status === 'timeout') {
+                page.innerHTML = `
+                    <div class="nav-bar">
+                        <a href="group-select.html" class="flex items-center text-title"><i class="fas fa-arrow-left text-lg"></i></a>
+                        <div class="flex-1 text-center"><span class="text-lg font-semibold">报名结果</span></div>
+                        <div class="w-8"></div>
+                    </div>
+                    <div class="result-icon fail"><i class="fas fa-times"></i></div>
+                    <div class="result-title">支付失败</div>
+                    <div class="result-subtitle">订单号: ${orderData.orderNo}</div>
+                    <div class="order-card">
+                        <div class="order-row"><span class="order-label">失败原因</span><span class="order-value text-danger">${orderData.failReason}</span></div>
+                    </div>
+                    <div class="notice-box">
+                        <div class="text-sm text-body" style="color: #B91C1C;">由于支付超时，名额已释放，请重新报名</div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-danger flex-1" onclick="retry()">返回选择组别</button>
+                    </div>
+                `;
+            } else {
+                page.innerHTML = `<div class="p-4 text-center text-body">未知状态</div>`;
+            }
+        }
+        function viewOrder() { showToast('跳转查看订单'); setTimeout(() => { window.location.href = '../03_C_UserCenter_Certificate_MOBILE/my-registration.html'; }, 500); }
+        function backToList() { showToast('返回活动列表'); setTimeout(() => { window.location.href = '../01_C_Core_View_Display_MOBILE/competition-list.html'; }, 500); }
+        function retry() { showToast('返回重新报名'); setTimeout(() => { window.location.href = 'group-select.html'; }, 500); }
+        function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.opacity = '1'; setTimeout(() => { t.style.opacity = '0'; }, 2000); }
+        renderResult();
+        console.log('结果页加载完成，状态:', status, '是否免费:', isFree);
+    </script>
+</body>
+</html>

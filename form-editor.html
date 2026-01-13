@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表单设计器 - 活动管理平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39BC7A',
+                        primaryHover: '#2E9B66',
+                        primaryLight: 'rgba(57, 188, 122, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        .primary-light { background-color: rgba(57, 188, 122, 0.1); }
+        .drag-over { background-color: rgba(57, 188, 122, 0.1); border: 2px dashed #39BC7A; }
+        .field-item.selected { border: 2px solid #39BC7A; background-color: rgba(57, 188, 122, 0.05); }
+        .component-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 侧边栏 -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-screen">
+        <div class="h-16 flex items-center px-6 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                    <i class="fas fa-cloud text-white text-sm"></i>
+                </div>
+                <span class="font-semibold text-gray-900">云中苏大管理平台</span>
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <div class="px-4 mb-2">
+                <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">活动中心</span>
+            </div>
+            <a href="../05_B_Activity_Inventory_Management_WEB/activity-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-calendar-alt w-5 text-center"></i>
+                <span>活动管理</span>
+            </a>
+            <a href="../05_B_Activity_Inventory_Management_WEB/activity-form.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-plus-circle w-5 text-center"></i>
+                <span>活动发布</span>
+            </a>
+            <a href="../05_B_Activity_Inventory_Management_WEB/group-management.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-cubes w-5 text-center"></i>
+                <span>组别管理</span>
+            </a>
+            <div class="px-4 mb-2 mt-4">
+                <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">表单引擎</span>
+            </div>
+            <a href="template-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-list-alt w-5 text-center"></i>
+                <span>模板管理</span>
+            </a>
+            <a href="form-editor.html" class="flex items-center gap-3 px-6 py-3 bg-primary-light text-primary border-r-4 border-primary transition-colors">
+                <i class="fas fa-edit w-5 text-center"></i>
+                <span>表单设计</span>
+            </a>
+            <div class="px-4 mb-2 mt-4">
+                <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">订单财务</span>
+            </div>
+            <a href="../06_B_Order_Finance_Center_WEB/order-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-file-invoice-dollar w-5 text-center"></i>
+                <span>报名订单</span>
+            </a>
+            <a href="../06_B_Order_Finance_Center_WEB/order-detail.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-shopping-cart w-5 text-center"></i>
+                <span>订单详情</span>
+            </a>
+            <a href="../06_B_Order_Finance_Center_WEB/refund-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-undo w-5 text-center"></i>
+                <span>退款审核</span>
+            </a>
+            <div class="px-4 mb-2 mt-4">
+                <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">赛事考务</span>
+            </div>
+            <a href="../07_B_Exam_System_Settings_WEB/award-config.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-trophy w-5 text-center"></i>
+                <span>奖项配置</span>
+            </a>
+            <a href="../07_B_Exam_System_Settings_WEB/score-management.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-chart-line w-5 text-center"></i>
+                <span>成绩管理</span>
+            </a>
+            <div class="px-4 mb-2 mt-4">
+                <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">用户管理</span>
+            </div>
+            <a href="../06_B_Order_Finance_Center_WEB/user-list.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-users w-5 text-center"></i>
+                <span>用户列表</span>
+            </a>
+            <div class="px-4 mb-2 mt-4">
+                <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">系统</span>
+            </div>
+            <a href="../07_B_Exam_System_Settings_WEB/role-permission.html" class="flex items-center gap-3 px-6 py-3 text-gray-600 hover:bg-primary-light hover:text-primary transition-colors border-r-4 border-transparent">
+                <i class="fas fa-users-cog w-5 text-center"></i>
+                <span>账号权限</span>
+            </a>
+        </nav>
+        <div class="border-t border-gray-200 p-4">
+            <div class="flex items-center gap-3">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" class="w-10 h-10 rounded-full bg-gray-100">
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-gray-900 truncate">管理员</p>
+                    <p class="text-xs text-gray-500 truncate">admin@yunzhongsuda.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-64">
+        <div class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6">
+            <div class="flex items-center space-x-4">
+                <a href="template-list.html" class="text-gray-600 hover:text-gray-800">
+                    <i class="fas fa-arrow-left mr-2"></i>返回列表
+                </a>
+                <div class="h-6 w-px bg-gray-300"></div>
+                <span class="font-medium text-gray-900">赛事报名表</span>
+                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-sm rounded">v1.2</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="handlePreview()" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50">
+                    <i class="fas fa-eye mr-2"></i>预览
+                </button>
+                <button onclick="handleSave()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primaryHover">
+                    <i class="fas fa-save mr-2"></i>保存
+                </button>
+            </div>
+        </div>
+
+        <div class="flex h-[calc(100vh-64px)]">
+            <div class="w-64 bg-white border-r border-gray-200 overflow-y-auto">
+                <div class="p-4">
+                    <h3 class="text-sm font-medium text-gray-500 mb-3 uppercase tracking-wider">基础组件</h3>
+                    <div class="space-y-2">
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="input" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-font text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">输入框</span>
+                        </div>
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="radio" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-dot-circle text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">单选框</span>
+                        </div>
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="select" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-caret-square-down text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">下拉选择</span>
+                        </div>
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="textarea" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-align-left text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">文本域</span>
+                        </div>
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="date" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-calendar text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">日期选择</span>
+                        </div>
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="upload" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-cloud-upload-alt text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">文件上传</span>
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-500 mt-6 mb-3 uppercase tracking-wider">高级组件</h3>
+                    <div class="space-y-2">
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="group" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-layer-group text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">字段组</span>
+                        </div>
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="cascader" class="component-item flex items-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg cursor-move hover:bg-gray-100">
+                            <i class="fas fa-sitemap text-gray-400 mr-3"></i>
+                            <span class="text-sm text-gray-700">级联选择</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 bg-gray-100 p-6 overflow-y-auto">
+                <div id="canvas" ondrop="drop(event)" ondragover="dragOver(event)" ondragleave="dragLeave(event)" class="bg-white rounded-xl shadow-sm min-h-[600px] p-6">
+                    <div id="emptyCanvas" class="flex flex-col items-center justify-center h-64 text-gray-400">
+                        <i class="fas fa-plus-circle text-4xl mb-3"></i>
+                        <p class="text-sm">请从左侧拖拽组件到此处创建表单</p>
+                    </div>
+                    <div id="fieldList" class="space-y-4 hidden"></div>
+                </div>
+            </div>
+
+            <div class="w-80 bg-white border-l border-gray-200 overflow-y-auto">
+                <div class="p-4">
+                    <h3 class="text-sm font-medium text-gray-500 mb-4 uppercase tracking-wider">字段属性配置</h3>
+                    <div id="noFieldSelected" class="text-center py-12 text-gray-400">
+                        <i class="fas fa-mouse-pointer text-3xl mb-3"></i>
+                        <p class="text-sm">请选择一个字段进行配置</p>
+                    </div>
+                    <div id="fieldConfig" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">字段标题</label>
+                            <input type="text" id="fieldLabel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">提示语</label>
+                            <input type="text" id="fieldPlaceholder" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">字段标识</label>
+                            <div class="flex">
+                                <input type="text" id="fieldName" class="w-full px-3 py-2 border border-gray-300 rounded-l-lg outline-none" readonly>
+                                <button class="px-3 py-2 bg-gray-100 border border-l-0 border-gray-300 rounded-r-lg"><i class="fas fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="fieldRequired" class="rounded text-primary mr-2">
+                                <span class="text-sm text-gray-700">是否必填</span>
+                            </label>
+                        </div>
+                        <hr class="border-gray-200">
+                        <button onclick="openAdvancedConfig()" class="w-full px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 text-sm">
+                            <i class="fas fa-cog mr-2"></i>高级配置
+                        </button>
+                        <button onclick="openFieldGroup()" class="w-full px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 text-sm">
+                            <i class="fas fa-layer-group mr-2"></i>字段分组
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 高级配置弹窗 -->
+    <div id="advancedConfigModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 max-h-[80vh]">
+            <div class="flex items-center justify-between px-6 py-4 border-b">
+                <h3 class="text-lg font-semibold">高级配置</h3>
+                <button onclick="closeModal('advancedConfigModal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="flex border-b border-gray-200">
+                <button onclick="switchTab('regexTab')" id="regexTabBtn" class="px-6 py-3 text-primary border-b-2 border-primary font-medium text-sm">正则校验</button>
+                <button onclick="switchTab('conditionTab')" id="conditionTabBtn" class="px-6 py-3 text-gray-500 font-medium text-sm">条件显隐</button>
+            </div>
+            <div class="p-6 max-h-[50vh] overflow-y-auto">
+                <div id="regexTab" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">正则校验规则</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="radio" name="validationType" value="none" checked class="mr-2"><span class="text-sm text-gray-600">无需校验</span></label>
+                            <label class="flex items-center"><input type="radio" name="validationType" value="phone" class="mr-2"><span class="text-sm text-gray-600">手机号格式</span></label>
+                            <label class="flex items-center"><input type="radio" name="validationType" value="email" class="mr-2"><span class="text-sm text-gray-600">邮箱格式</span></label>
+                            <label class="flex items-center"><input type="radio" name="validationType" value="idcard" class="mr-2"><span class="text-sm text-gray-600">身份证号</span></label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">自定义正则表达式</label>
+                        <input type="text" placeholder="例如: ^[a-zA-Z0-9_]+$" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">校验失败提示</label>
+                        <input type="text" placeholder="格式不正确，请重新输入" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                </div>
+                <div id="conditionTab" class="hidden space-y-4">
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-sm text-gray-600 mb-2">显示条件配置</p>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm">当</span>
+                            <select class="px-2 py-1 border border-gray-300 rounded text-sm"><option>性别</option></select>
+                            <select class="px-2 py-1 border border-gray-300 rounded text-sm"><option>=</option></select>
+                            <select class="px-2 py-1 border border-gray-300 rounded text-sm"><option>男</option></select>
+                            <span class="text-sm">时，显示此字段</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2"><i class="fas fa-info-circle mr-1"></i>支持多条件组合，最多支持3层条件嵌套</p>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3">
+                <button onclick="closeModal('advancedConfigModal')" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg">取消</button>
+                <button onclick="saveAdvancedConfig()" class="px-4 py-2 bg-primary text-white rounded-lg">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 字段组配置弹窗 -->
+    <div id="fieldGroupModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4">
+            <div class="flex items-center justify-between px-6 py-4 border-b">
+                <h3 class="text-lg font-semibold">字段组配置</h3>
+                <button onclick="closeModal('fieldGroupModal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">组标题 <span class="text-red-500">*</span></label>
+                    <input type="text" placeholder="例如：监护人信息" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">组说明</label>
+                    <textarea rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">字段归属</label>
+                    <div class="p-3 bg-gray-50 rounded-lg space-y-2 max-h-40 overflow-y-auto">
+                        <label class="flex items-center"><input type="checkbox" class="rounded text-primary mr-2"><span class="text-sm text-gray-600">参赛姓名</span></label>
+                        <label class="flex items-center"><input type="checkbox" checked class="rounded text-primary mr-2"><span class="text-sm text-gray-600">监护人姓名</span></label>
+                        <label class="flex items-center"><input type="checkbox" checked class="rounded text-primary mr-2"><span class="text-sm text-gray-600">监护人电话</span></label>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3">
+                <button onclick="closeModal('fieldGroupModal')" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg">取消</button>
+                <button onclick="saveFieldGroup()" class="px-4 py-2 bg-primary text-white rounded-lg">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 预览弹窗 -->
+    <div id="previewModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 max-h-[80vh]">
+            <div class="flex items-center justify-between px-6 py-4 border-b">
+                <h3 class="text-lg font-semibold">表单预览</h3>
+                <button onclick="closeModal('previewModal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[60vh]" id="previewFormContent"></div>
+            <div class="px-6 py-4 bg-gray-50 border-t flex justify-end">
+                <button onclick="closeModal('previewModal')" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden">
+        <div id="toastContent" class="px-4 py-3 rounded-lg shadow-lg text-white"></div>
+    </div>
+
+    <script>
+        let fields = [
+            { id: 1, type: 'input', label: '参赛姓名', placeholder: '请输入您的真实姓名', required: true, fieldName: 'field_1' },
+            { id: 2, type: 'radio', label: '性别', options: ['男', '女'], required: false, fieldName: 'field_2' },
+            { id: 3, type: 'select', label: '参赛组别', options: ['成人组', '青少年组'], required: true, fieldName: 'field_3' },
+        ];
+        let selectedFieldId = null;
+        let draggedType = null;
+
+        function dragStart(e) { draggedType = e.target.dataset.type; }
+        function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+        function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+        function drop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (draggedType) {
+                const newField = { id: Date.now(), type: draggedType, label: getDefaultLabel(draggedType), placeholder: getDefaultPlaceholder(draggedType), required: false, fieldName: `field_${Date.now()}` };
+                fields.push(newField);
+                renderFields();
+                selectField(newField.id);
+            }
+        }
+
+        function getDefaultLabel(type) {
+            const labels = { input: '新字段', radio: '单选', select: '下拉选择', textarea: '文本域', date: '日期选择', upload: '文件上传', group: '字段组', cascader: '级联选择' };
+            return labels[type] || '新字段';
+        }
+
+        function getDefaultPlaceholder(type) {
+            const p = { input: '请输入', textarea: '请输入', date: '请选择日期', upload: '点击上传' };
+            return p[type] || '';
+        }
+
+        function renderFields() {
+            const list = document.getElementById('fieldList');
+            const empty = document.getElementById('emptyCanvas');
+            if (fields.length === 0) { list.classList.add('hidden'); empty.classList.remove('hidden'); return; }
+            list.classList.remove('hidden'); empty.classList.add('hidden');
+            list.innerHTML = fields.map(f => `
+                <div id="field-${f.id}" class="field-item p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer ${selectedFieldId === f.id ? 'selected' : ''}" onclick="selectField(${f.id})">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-medium">${f.label}${f.required ? '<span class="text-red-500 ml-1">*</span>' : ''}</span>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="event.stopPropagation(); duplicateField(${f.id})" class="text-gray-400 hover:text-gray-600"><i class="fas fa-copy"></i></button>
+                            <button onclick="event.stopPropagation(); deleteField(${f.id})" class="text-gray-400 hover:text-red-600"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                    ${renderPreview(f)}
+                </div>
+            `).join('');
+        }
+
+        function renderPreview(f) {
+            if (f.type === 'input') return `<input type="text" placeholder="${f.placeholder}" class="w-full px-3 py-2 border border-gray-300 rounded bg-gray-50" readonly>`;
+            if (f.type === 'radio') return `<div class="flex space-x-4">${f.options.map(o => `<label class="flex items-center"><input type="radio" disabled class="mr-1"> ${o}</label>`).join('')}</div>`;
+            if (f.type === 'select') return `<select class="w-full px-3 py-2 border border-gray-300 rounded bg-gray-50"><option>请选择</option></select>`;
+            if (f.type === 'textarea') return `<textarea placeholder="${f.placeholder}" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded bg-gray-50" readonly></textarea>`;
+            return '<span class="text-gray-400">-</span>';
+        }
+
+        function selectField(id) {
+            selectedFieldId = id;
+            const f = fields.find(x => x.id === id);
+            if (f) {
+                document.getElementById('noFieldSelected').classList.add('hidden');
+                document.getElementById('fieldConfig').classList.remove('hidden');
+                document.getElementById('fieldLabel').value = f.label;
+                document.getElementById('fieldPlaceholder').value = f.placeholder || '';
+                document.getElementById('fieldName').value = f.fieldName;
+                document.getElementById('fieldRequired').checked = f.required;
+            }
+            renderFields();
+        }
+
+        document.getElementById('fieldLabel').addEventListener('input', function() {
+            if (selectedFieldId) {
+                const f = fields.find(x => x.id === selectedFieldId);
+                if (f) { f.label = this.value; renderFields(); }
+            }
+        });
+
+        document.getElementById('fieldPlaceholder').addEventListener('input', function() {
+            if (selectedFieldId) {
+                const f = fields.find(x => x.id === selectedFieldId);
+                if (f) f.placeholder = this.value;
+            }
+        });
+
+        document.getElementById('fieldRequired').addEventListener('change', function() {
+            if (selectedFieldId) {
+                const f = fields.find(x => x.id === selectedFieldId);
+                if (f) { f.required = this.checked; renderFields(); }
+            }
+        });
+
+        function duplicateField(id) {
+            const f = fields.find(x => x.id === id);
+            if (f) {
+                const nf = { ...f, id: Date.now(), label: `${f.label} (副本)` };
+                fields.splice(fields.findIndex(x => x.id === id) + 1, 0, nf);
+                renderFields(); selectField(nf.id);
+                showToast('复制成功', 'success');
+            }
+        }
+
+        function deleteField(id) {
+            if (confirm('确定删除?')) {
+                fields = fields.filter(f => f.id !== id);
+                if (selectedFieldId === id) { selectedFieldId = null; document.getElementById('noFieldSelected').classList.remove('hidden'); document.getElementById('fieldConfig').classList.add('hidden'); }
+                renderFields(); showToast('删除成功', 'success');
+            }
+        }
+
+        function openAdvancedConfig() { if (selectedFieldId) openModal('advancedConfigModal'); }
+        function openFieldGroup() { if (selectedFieldId) openModal('fieldGroupModal'); }
+        function saveAdvancedConfig() { closeModal('advancedConfigModal'); showToast('配置已保存', 'success'); }
+        function saveFieldGroup() { closeModal('fieldGroupModal'); showToast('分组已保存', 'success'); }
+
+        function switchTab(tabId) {
+            document.getElementById('regexTab').classList.add('hidden');
+            document.getElementById('conditionTab').classList.add('hidden');
+            document.getElementById('regexTabBtn').classList.remove('text-primary', 'border-b-2', 'border-primary');
+            document.getElementById('conditionTabBtn').classList.remove('text-primary', 'border-b-2', 'border-primary');
+            document.getElementById('regexTabBtn').classList.add('text-gray-500');
+            document.getElementById('conditionTabBtn').classList.add('text-gray-500');
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId + 'Btn').classList.remove('text-gray-500');
+            document.getElementById(tabId + 'Btn').classList.add('text-primary', 'border-b-2', 'border-primary');
+        }
+
+        function handlePreview() {
+            document.getElementById('previewFormContent').innerHTML = `<div class="space-y-4 p-4 bg-gray-50 rounded-lg"><h4 class="font-medium mb-3">赛事报名表 v1.2</h4>${fields.map(f => `<div><label class="block text-sm font-medium mb-1">${f.label}${f.required ? '<span class="text-red-500">*</span>' : ''}</label>${renderPreview(f)}</div>`).join('')}</div>`;
+            openModal('previewModal');
+        }
+
+        function handleSave() { showToast('保存成功，版本已更新为 v1.3', 'success'); }
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            document.getElementById('toastContent').textContent = msg;
+            document.getElementById('toastContent').className = `px-4 py-3 rounded-lg shadow-lg text-white ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+
+        document.querySelectorAll('[id$="Modal"]').forEach(m => m.addEventListener('click', function(e) { if (e.target === this) this.classList.add('hidden'); }));
+        renderFields();
+    </script>
+</body>
+</html>
